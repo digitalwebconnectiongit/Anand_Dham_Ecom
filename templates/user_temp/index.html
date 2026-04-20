@@ -1,0 +1,407 @@
+{% extends "user_temp/user_base.html" %}
+{% block content %}
+{% load static %}
+
+{% comment %} <!-- Fixed Search Bar (Above Slider) ............. -->
+<div class="AD_home_fixed_search_bar">
+  <input type="text" placeholder="Search products..." />
+  <button><img src="{% static 'images/user_base_imgs/search.png' %}" alt="Search" /></button>
+</div> {% endcomment %}
+
+<!-- AD Home Top Hero Slider Section ........... -->
+
+<div class="AD_home_top_sliders_wrapper">
+  <div class="AD_home_top_sliders_container">
+    {% for slider in sliders %}
+    <div class="AD_home_top_sliders_slide {% if forloop.first %}active{% endif %}">
+      <img src="{{ slider.image.url }}" alt="{{ slider.name }}">
+    </div>
+    {% endfor %}
+    <div class="AD_home_top_sliders_controls">
+      <button class="AD_home_top_sliders_prev">
+        <img src="{% static 'images/user_base_imgs/slider_left_arrow.png' %}" />
+      </button>
+      <button class="AD_home_top_sliders_next">
+        <img src="{% static 'images/user_base_imgs/slider_right_arrow.png' %}" />
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Running Belt Section ..........  -->
+
+<div class="AD_home_top_slide_belt">
+  <span class="slide-text">
+    <img class="AD_home_top_slide_belt_rider" src="{% static 'images/user_index_imgs/running_belt_riderright.png' %}">
+    Welcome to our website! Don't miss our latest updates and offers!
+    <img class="AD_home_top_slide_belt_rider" src="{% static 'images/user_index_imgs/running_belt_riderright.png' %}">
+  </span>
+</div>
+
+<!-- JavaScript for Slider -->
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.AD_home_top_sliders_slide');
+  const totalSlides = slides.length;
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === index);
+    });
+  }
+
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % totalSlides;
+    showSlide(currentSlide);
+  }
+
+  function prevSlide() {
+    currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+    showSlide(currentSlide);
+  }
+
+  document.querySelector('.AD_home_top_sliders_next').addEventListener('click', nextSlide);
+  document.querySelector('.AD_home_top_sliders_prev').addEventListener('click', prevSlide);
+  setInterval(nextSlide, 3000);
+  showSlide(currentSlide);
+</script>
+
+
+<!-- AD Gallary Images Slider HTML ...............   -->
+
+<div class="AD_home_Image_slider_wrapper">
+  <div class="AD_home_Image_slider_container" id="imageSlider">
+    {% for img in aanand_dham_images %}
+    <div class="AD_home_Image_slider_item" onclick="openModal({{ forloop.counter0 }})">
+      <img src="{{ img.image.url }}" alt="{{ img.img_name }}">
+    </div>
+    {% endfor %}
+  </div>
+ <br><br>
+  <div class="AD_home_Image_slider_controls">
+    <button onclick="scrollSlider(-1)">
+      <img src="{% static 'images/user_index_imgs/gallary_left.png' %}">
+    </button>
+    <button onclick="scrollSlider(1)">
+      <img src="{% static 'images/user_index_imgs/gallary_right.png' %}">
+    </button>
+  </div>
+</div>
+
+<div id="AD_home_Image_slider_modal" class="AD_home_Image_slider_modal">
+  <span class="close" onclick="closeModal()">&times;</span>
+  <div class="modal-content">
+    <img id="modalImage" src="" alt="Popup Image">
+    <div class="modal-caption">
+      <h4 id="modalTitle">Title</h4>
+      <p id="modalDescription">Description</p>
+    </div>
+   
+    <div class="modal-nav">
+      <button onclick="prevModalImage()">❮ Prev</button>
+      <button onclick="nextModalImage()">Next ❯</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const imageItems = document.querySelectorAll('.AD_home_Image_slider_item img');
+  const names = [{% for img in aanand_dham_images %}"{{ img.img_name|escapejs }}", {% endfor %}];
+  const descriptions = [{% for img in aanand_dham_images %}"{{ img.img_description|escapejs }}", {% endfor %}];
+  let currentModalIndex = 0;
+
+  function scrollSlider(direction) {
+    const slider = document.getElementById("imageSlider");
+    const scrollAmount = slider.offsetWidth / 2;
+    slider.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+  }
+
+  function openModal(index) {
+    currentModalIndex = index;
+    const modal = document.getElementById('AD_home_Image_slider_modal');
+    const modalImage = document.getElementById('modalImage');
+    const title = document.getElementById('modalTitle');
+    const desc = document.getElementById('modalDescription');
+
+    modalImage.src = imageItems[index].src;
+    title.textContent = names[index];
+    desc.textContent = descriptions[index];
+    modal.style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('AD_home_Image_slider_modal').style.display = 'none';
+  }
+
+  function nextModalImage() {
+    if (currentModalIndex < imageItems.length - 1) {
+      openModal(++currentModalIndex);
+    }
+  }
+
+  function prevModalImage() {
+    if (currentModalIndex > 0) {
+      openModal(--currentModalIndex);
+    }
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (document.getElementById('AD_home_Image_slider_modal').style.display === 'flex') {
+      if (e.key === 'ArrowLeft') prevModalImage();
+      if (e.key === 'ArrowRight') nextModalImage();
+      if (e.key === 'Escape') closeModal();
+    }
+  });
+</script>
+ 
+
+
+<!--Ad Khakhra Products Section ....... --> 
+<style>
+  .AD_home_khakara_section {
+    max-width: 90%;
+    margin: 0 auto;
+    padding: 2rem;
+    font-family: Arial, sans-serif;
+  }
+
+  .AD_home_khakara_section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+
+  .AD_home_khakara_section-header h2 {
+    font-weight: bold;
+    font-size: 30px;
+    color: #000;
+  }
+
+  .AD_home_khakara_section-header a {
+    font-size: 0.9rem;
+    color: #000;
+    text-decoration: none;
+  }
+
+  .AD_home_khakara_section-cards {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(4, 1fr); /* Default: 4 items on large screens */
+  }
+
+  /* Cards */
+  .AD_home_khakara_section-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    text-align: center;
+    padding-bottom: 1rem;
+  }
+
+  .AD_home_khakara_section-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .AD_home_khakara_section-card-title {
+    font-weight: 600;
+    font-size: 20px;
+    margin: 0.5rem 0 0.25rem 0;
+  }
+
+  .AD_home_khakara_section-price {
+    font-weight: 600;
+    color: #cc0000;
+  }
+
+  .AD_home_khakara_section-price .old-price {
+    text-decoration: line-through;
+    color: #888;
+    font-weight: normal;
+    margin-right: 0.5rem;
+  }
+
+  /* Responsive: 2 items per row, 5px gap on small screens */
+  @media (max-width: 1024px) {
+    .AD_home_khakara_section-cards {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+    }
+
+    .AD_home_khakara_section-header h2 {
+      font-size: 24px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .AD_home_khakara_section-cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .AD_home_khakara_section {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 2rem;
+    font-family: Arial, sans-serif;
+  }
+  .AD_home_khakara_section-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px 12px 0 0;
+  }
+  .AD_home_khakara_section-card-title {
+    font-weight: 600;
+    font-size: 16px;
+    margin: 0.5rem 0 0.25rem 0;
+  }
+
+  }
+
+  @media (max-width: 400px) {
+    .AD_home_khakara_section-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<section class="AD_home_khakara_section">
+  <div class="AD_home_khakara_section-header">
+    <h2 style="border-left: 6px solid #80002a; padding-left: 10px;">Khakhra</h2>
+    <a href="/KhakaraProducts">Show More</a>
+  </div>
+
+  <div class="AD_home_khakara_section-cards">
+    {% for product in khakara_products %}
+     <a href="{% url 'ProductDetail' product.slug %}" style="text-decoration: none; color: inherit;">
+      <div class="AD_home_khakara_section-card">
+        <img src="{{ product.product_image_1.url }}" alt="{{ product.product_name }}" />
+        <div class="AD_home_khakara_section-card-title">{{ product.product_name|truncatechars:22 }}</div>
+        <div class="AD_home_khakara_section-price">
+          <span class="old-price">Rs. {{ product.product_max_price }}</span> {{ product.product_min_price }}
+        </div>
+      </div>
+     </a>
+    {% empty %}
+      <p>No Khakara products available.</p>
+    {% endfor %}
+  </div>
+</section>
+
+
+<!-- AD Portery Product Section  ......  -->
+
+<section class="AD_home_khakara_section">
+  <div class="AD_home_khakara_section-header">
+    <h2 style="border-left: 6px solid #80002a; padding-left: 10px;">Pottery</h2>
+    <a href="/PotteryProducts">Show More</a>
+  </div>
+
+  <div class="AD_home_khakara_section-cards">
+    {% for product in pottery_products %}
+     <a href="{% url 'ProductDetail' product.slug %}" style="text-decoration: none; color: inherit;">
+      <div class="AD_home_khakara_section-card">
+        <img src="{{ product.product_image_1.url }}" alt="{{ product.product_name }}" />
+        <div class="AD_home_khakara_section-card-title">{{ product.product_name|truncatechars:22 }}</div>
+        <div class="AD_home_khakara_section-price">
+          <span class="old-price">Rs. {{ product.product_max_price }}</span> {{ product.product_min_price }}
+        </div>
+      </div>
+    </a>
+    {% empty %}
+      <p>No Pottery products available.</p>
+    {% endfor %}
+  </div>
+</section>
+
+
+<!-- AD Vegetables  Product Section  ......  -->
+
+<section class="AD_home_khakara_section">
+  <div class="AD_home_khakara_section-header">
+    <h2 style="border-left: 6px solid #80002a; padding-left: 10px;">Organic Vegetables</h2>
+    <a href="/VegetablesProducts">Show More</a>
+  </div>
+
+  <div class="AD_home_khakara_section-cards">
+    {% for product in vegetables_products %}
+     <a href="{% url 'ProductDetail' product.slug %}" style="text-decoration: none; color: inherit;">
+      <div class="AD_home_khakara_section-card">
+        <img src="{{ product.product_image_1.url }}" alt="{{ product.product_name }}" />
+        <div class="AD_home_khakara_section-card-title">{{ product.product_name|truncatechars:22 }}</div>
+        <div class="AD_home_khakara_section-price">
+          <span class="old-price">Rs. {{ product.product_max_price }}</span> {{ product.product_min_price }}
+        </div>
+      </div>
+    </a>
+    {% empty %}
+      <p>No Pottery products available.</p>
+    {% endfor %}
+  </div>
+</section>
+
+
+
+<!-- AD Others Product Section  ......  -->
+
+<section class="AD_home_khakara_section">
+  <div class="AD_home_khakara_section-header">
+    <h2 style="border-left: 6px solid #80002a; padding-left: 10px;"> Others Products  </h2>
+    <a href="/OtherProduct">Show More</a>
+  </div>
+
+  <div class="AD_home_khakara_section-cards">
+    {% for product in other_products %}
+     <a href="{% url 'ProductDetail' product.slug %}" style="text-decoration: none; color: inherit;">
+      <div class="AD_home_khakara_section-card">
+        <img src="{{ product.product_image_1.url }}" alt="{{ product.product_name }}" />
+        <div class="AD_home_khakara_section-card-title">{{ product.product_name|truncatechars:22 }}</div>
+        <div class="AD_home_khakara_section-price">
+          <span class="old-price">Rs. {{ product.product_max_price }}</span> {{ product.product_min_price }}
+        </div>
+      </div>
+    </a>
+    {% empty %}
+      <p>No Pottery products available.</p>
+    {% endfor %}
+  </div>
+</section>
+
+
+<!-- Ad Home Page Below Video Section HTM ......... -->
+
+  <div class="AD_home_video_gallery_container">
+    <div class="AD_home_video_gallery_row">
+      <div class="AD_home_video_gallery_video">
+        <video src="video1.mp4" controls></video>
+      </div>
+      <div class="AD_home_video_gallery_video">
+        <video src="video2.mp4" controls></video>
+      </div>
+      <div class="AD_home_video_gallery_video">
+        <video src="video3.mp4" controls></video>
+      </div>
+      <div class="AD_home_video_gallery_video">
+        <video src="video4.mp4" controls></video>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+{% endblock %}

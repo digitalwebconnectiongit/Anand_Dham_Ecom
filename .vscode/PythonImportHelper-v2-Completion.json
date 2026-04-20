@@ -1,0 +1,1524 @@
+[
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "get_asgi_application",
+        "importPath": "django.core.asgi",
+        "description": "django.core.asgi",
+        "isExtraImport": true,
+        "detail": "django.core.asgi",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "admin",
+        "importPath": "django.contrib",
+        "description": "django.contrib",
+        "isExtraImport": true,
+        "detail": "django.contrib",
+        "documentation": {}
+    },
+    {
+        "label": "admin",
+        "importPath": "django.contrib",
+        "description": "django.contrib",
+        "isExtraImport": true,
+        "detail": "django.contrib",
+        "documentation": {}
+    },
+    {
+        "label": "admin",
+        "importPath": "django.contrib",
+        "description": "django.contrib",
+        "isExtraImport": true,
+        "detail": "django.contrib",
+        "documentation": {}
+    },
+    {
+        "label": "messages",
+        "importPath": "django.contrib",
+        "description": "django.contrib",
+        "isExtraImport": true,
+        "detail": "django.contrib",
+        "documentation": {}
+    },
+    {
+        "label": "messages",
+        "importPath": "django.contrib",
+        "description": "django.contrib",
+        "isExtraImport": true,
+        "detail": "django.contrib",
+        "documentation": {}
+    },
+    {
+        "label": "messages",
+        "importPath": "django.contrib",
+        "description": "django.contrib",
+        "isExtraImport": true,
+        "detail": "django.contrib",
+        "documentation": {}
+    },
+    {
+        "label": "messages",
+        "importPath": "django.contrib",
+        "description": "django.contrib",
+        "isExtraImport": true,
+        "detail": "django.contrib",
+        "documentation": {}
+    },
+    {
+        "label": "path",
+        "importPath": "django.urls",
+        "description": "django.urls",
+        "isExtraImport": true,
+        "detail": "django.urls",
+        "documentation": {}
+    },
+    {
+        "label": "include",
+        "importPath": "django.urls",
+        "description": "django.urls",
+        "isExtraImport": true,
+        "detail": "django.urls",
+        "documentation": {}
+    },
+    {
+        "label": "path",
+        "importPath": "django.urls",
+        "description": "django.urls",
+        "isExtraImport": true,
+        "detail": "django.urls",
+        "documentation": {}
+    },
+    {
+        "label": "settings",
+        "importPath": "django.conf",
+        "description": "django.conf",
+        "isExtraImport": true,
+        "detail": "django.conf",
+        "documentation": {}
+    },
+    {
+        "label": "static",
+        "importPath": "django.conf.urls.static",
+        "description": "django.conf.urls.static",
+        "isExtraImport": true,
+        "detail": "django.conf.urls.static",
+        "documentation": {}
+    },
+    {
+        "label": "get_wsgi_application",
+        "importPath": "django.core.wsgi",
+        "description": "django.core.wsgi",
+        "isExtraImport": true,
+        "detail": "django.core.wsgi",
+        "documentation": {}
+    },
+    {
+        "label": "django.utils.timezone",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "django.utils.timezone",
+        "description": "django.utils.timezone",
+        "detail": "django.utils.timezone",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "django.db.models.deletion",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "django.db.models.deletion",
+        "description": "django.db.models.deletion",
+        "detail": "django.db.models.deletion",
+        "documentation": {}
+    },
+    {
+        "label": "AppConfig",
+        "importPath": "django.apps",
+        "description": "django.apps",
+        "isExtraImport": true,
+        "detail": "django.apps",
+        "documentation": {}
+    },
+    {
+        "label": "redirect",
+        "importPath": "django.shortcuts",
+        "description": "django.shortcuts",
+        "isExtraImport": true,
+        "detail": "django.shortcuts",
+        "documentation": {}
+    },
+    {
+        "label": "render",
+        "importPath": "django.shortcuts",
+        "description": "django.shortcuts",
+        "isExtraImport": true,
+        "detail": "django.shortcuts",
+        "documentation": {}
+    },
+    {
+        "label": "get_object_or_404",
+        "importPath": "django.shortcuts",
+        "description": "django.shortcuts",
+        "isExtraImport": true,
+        "detail": "django.shortcuts",
+        "documentation": {}
+    },
+    {
+        "label": "render",
+        "importPath": "django.shortcuts",
+        "description": "django.shortcuts",
+        "isExtraImport": true,
+        "detail": "django.shortcuts",
+        "documentation": {}
+    },
+    {
+        "label": "redirect",
+        "importPath": "django.shortcuts",
+        "description": "django.shortcuts",
+        "isExtraImport": true,
+        "detail": "django.shortcuts",
+        "documentation": {}
+    },
+    {
+        "label": "render",
+        "importPath": "django.shortcuts",
+        "description": "django.shortcuts",
+        "isExtraImport": true,
+        "detail": "django.shortcuts",
+        "documentation": {}
+    },
+    {
+        "label": "get_object_or_404",
+        "importPath": "django.shortcuts",
+        "description": "django.shortcuts",
+        "isExtraImport": true,
+        "detail": "django.shortcuts",
+        "documentation": {}
+    },
+    {
+        "label": "redirect",
+        "importPath": "django.shortcuts",
+        "description": "django.shortcuts",
+        "isExtraImport": true,
+        "detail": "django.shortcuts",
+        "documentation": {}
+    },
+    {
+        "label": "render",
+        "importPath": "django.shortcuts",
+        "description": "django.shortcuts",
+        "isExtraImport": true,
+        "detail": "django.shortcuts",
+        "documentation": {}
+    },
+    {
+        "label": "redirect",
+        "importPath": "django.shortcuts",
+        "description": "django.shortcuts",
+        "isExtraImport": true,
+        "detail": "django.shortcuts",
+        "documentation": {}
+    },
+    {
+        "label": "timezone",
+        "importPath": "django.utils",
+        "description": "django.utils",
+        "isExtraImport": true,
+        "detail": "django.utils",
+        "documentation": {}
+    },
+    {
+        "label": "timezone",
+        "importPath": "django.utils",
+        "description": "django.utils",
+        "isExtraImport": true,
+        "detail": "django.utils",
+        "documentation": {}
+    },
+    {
+        "label": "slugify",
+        "importPath": "django.utils.text",
+        "description": "django.utils.text",
+        "isExtraImport": true,
+        "detail": "django.utils.text",
+        "documentation": {}
+    },
+    {
+        "label": "slugify",
+        "importPath": "django.utils.text",
+        "description": "django.utils.text",
+        "isExtraImport": true,
+        "detail": "django.utils.text",
+        "documentation": {}
+    },
+    {
+        "label": "slugify",
+        "importPath": "django.utils.text",
+        "description": "django.utils.text",
+        "isExtraImport": true,
+        "detail": "django.utils.text",
+        "documentation": {}
+    },
+    {
+        "label": "TestCase",
+        "importPath": "django.test",
+        "description": "django.test",
+        "isExtraImport": true,
+        "detail": "django.test",
+        "documentation": {}
+    },
+    {
+        "label": "AanandDham_dashboard",
+        "importPath": "App.views",
+        "description": "App.views",
+        "isExtraImport": true,
+        "detail": "App.views",
+        "documentation": {}
+    },
+    {
+        "label": "Q",
+        "importPath": "django.db.models",
+        "description": "django.db.models",
+        "isExtraImport": true,
+        "detail": "django.db.models",
+        "documentation": {}
+    },
+    {
+        "label": "Count",
+        "importPath": "django.db.models",
+        "description": "django.db.models",
+        "isExtraImport": true,
+        "detail": "django.db.models",
+        "documentation": {}
+    },
+    {
+        "label": "Sum",
+        "importPath": "django.db.models",
+        "description": "django.db.models",
+        "isExtraImport": true,
+        "detail": "django.db.models",
+        "documentation": {}
+    },
+    {
+        "label": "make_password",
+        "importPath": "django.contrib.auth.hashers",
+        "description": "django.contrib.auth.hashers",
+        "isExtraImport": true,
+        "detail": "django.contrib.auth.hashers",
+        "documentation": {}
+    },
+    {
+        "label": "check_password",
+        "importPath": "django.contrib.auth.hashers",
+        "description": "django.contrib.auth.hashers",
+        "isExtraImport": true,
+        "detail": "django.contrib.auth.hashers",
+        "documentation": {}
+    },
+    {
+        "label": "HttpResponse",
+        "importPath": "django.http",
+        "description": "django.http",
+        "isExtraImport": true,
+        "detail": "django.http",
+        "documentation": {}
+    },
+    {
+        "label": "JsonResponse",
+        "importPath": "django.http",
+        "description": "django.http",
+        "isExtraImport": true,
+        "detail": "django.http",
+        "documentation": {}
+    },
+    {
+        "label": "require_POST",
+        "importPath": "django.views.decorators.http",
+        "description": "django.views.decorators.http",
+        "isExtraImport": true,
+        "detail": "django.views.decorators.http",
+        "documentation": {}
+    },
+    {
+        "label": "sys",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "sys",
+        "description": "sys",
+        "detail": "sys",
+        "documentation": {}
+    },
+    {
+        "label": "application",
+        "kind": 5,
+        "importPath": "Anand_dham.asgi",
+        "description": "Anand_dham.asgi",
+        "peekOfCode": "application = get_asgi_application()",
+        "detail": "Anand_dham.asgi",
+        "documentation": {}
+    },
+    {
+        "label": "BASE_DIR",
+        "kind": 5,
+        "importPath": "Anand_dham.settings",
+        "description": "Anand_dham.settings",
+        "peekOfCode": "BASE_DIR = Path(__file__).resolve().parent.parent\n# Quick-start development settings - unsuitable for production\n# See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/\n# SECURITY WARNING: keep the secret key used in production secret!\nSECRET_KEY = 'django-insecure-eypcxx259uh(0pz-a_5^w4*2hlvhiworxs+3notx2vkbk*lwo='\n# SECURITY WARNING: don't run with debug turned on in production!\nDEBUG = True\nALLOWED_HOSTS = ['127.0.0.1', 'localhost']\n# Application definition\nINSTALLED_APPS = [",
+        "detail": "Anand_dham.settings",
+        "documentation": {}
+    },
+    {
+        "label": "SECRET_KEY",
+        "kind": 5,
+        "importPath": "Anand_dham.settings",
+        "description": "Anand_dham.settings",
+        "peekOfCode": "SECRET_KEY = 'django-insecure-eypcxx259uh(0pz-a_5^w4*2hlvhiworxs+3notx2vkbk*lwo='\n# SECURITY WARNING: don't run with debug turned on in production!\nDEBUG = True\nALLOWED_HOSTS = ['127.0.0.1', 'localhost']\n# Application definition\nINSTALLED_APPS = [\n    'django.contrib.admin',\n    'django.contrib.auth',\n    'django.contrib.contenttypes',\n    'django.contrib.sessions',",
+        "detail": "Anand_dham.settings",
+        "documentation": {}
+    },
+    {
+        "label": "DEBUG",
+        "kind": 5,
+        "importPath": "Anand_dham.settings",
+        "description": "Anand_dham.settings",
+        "peekOfCode": "DEBUG = True\nALLOWED_HOSTS = ['127.0.0.1', 'localhost']\n# Application definition\nINSTALLED_APPS = [\n    'django.contrib.admin',\n    'django.contrib.auth',\n    'django.contrib.contenttypes',\n    'django.contrib.sessions',\n    'django.contrib.messages',\n    'django.contrib.staticfiles',",
+        "detail": "Anand_dham.settings",
+        "documentation": {}
+    },
+    {
+        "label": "ALLOWED_HOSTS",
+        "kind": 5,
+        "importPath": "Anand_dham.settings",
+        "description": "Anand_dham.settings",
+        "peekOfCode": "ALLOWED_HOSTS = ['127.0.0.1', 'localhost']\n# Application definition\nINSTALLED_APPS = [\n    'django.contrib.admin',\n    'django.contrib.auth',\n    'django.contrib.contenttypes',\n    'django.contrib.sessions',\n    'django.contrib.messages',\n    'django.contrib.staticfiles',\n    'App'",
+        "detail": "Anand_dham.settings",
+        "documentation": {}
+    },
+    {
+        "label": "INSTALLED_APPS",
+        "kind": 5,
+        "importPath": "Anand_dham.settings",
+        "description": "Anand_dham.settings",
+        "peekOfCode": "INSTALLED_APPS = [\n    'django.contrib.admin',\n    'django.contrib.auth',\n    'django.contrib.contenttypes',\n    'django.contrib.sessions',\n    'django.contrib.messages',\n    'django.contrib.staticfiles',\n    'App'\n]\nMIDDLEWARE = [",
+        "detail": "Anand_dham.settings",
+        "documentation": {}
+    },
+    {
+        "label": "MIDDLEWARE",
+        "kind": 5,
+        "importPath": "Anand_dham.settings",
+        "description": "Anand_dham.settings",
+        "peekOfCode": "MIDDLEWARE = [\n    'django.middleware.security.SecurityMiddleware',\n    'django.contrib.sessions.middleware.SessionMiddleware',\n    'django.middleware.common.CommonMiddleware',\n    'django.middleware.csrf.CsrfViewMiddleware',\n    'django.contrib.auth.middleware.AuthenticationMiddleware',\n    'django.contrib.messages.middleware.MessageMiddleware',\n    'django.middleware.clickjacking.XFrameOptionsMiddleware',\n]\nROOT_URLCONF = 'Anand_dham.urls'",
+        "detail": "Anand_dham.settings",
+        "documentation": {}
+    },
+    {
+        "label": "ROOT_URLCONF",
+        "kind": 5,
+        "importPath": "Anand_dham.settings",
+        "description": "Anand_dham.settings",
+        "peekOfCode": "ROOT_URLCONF = 'Anand_dham.urls'\nTEMPLATES = [\n    {\n        'BACKEND': 'django.template.backends.django.DjangoTemplates',\n        'DIRS': ['templates'],\n        'APP_DIRS': True,\n        'OPTIONS': {\n            'context_processors': [\n                'django.template.context_processors.request',\n                'django.contrib.auth.context_processors.auth',",
+        "detail": "Anand_dham.settings",
+        "documentation": {}
+    },
+    {
+        "label": "TEMPLATES",
+        "kind": 5,
+        "importPath": "Anand_dham.settings",
+        "description": "Anand_dham.settings",
+        "peekOfCode": "TEMPLATES = [\n    {\n        'BACKEND': 'django.template.backends.django.DjangoTemplates',\n        'DIRS': ['templates'],\n        'APP_DIRS': True,\n        'OPTIONS': {\n            'context_processors': [\n                'django.template.context_processors.request',\n                'django.contrib.auth.context_processors.auth',\n                'django.contrib.messages.context_processors.messages',",
+        "detail": "Anand_dham.settings",
+        "documentation": {}
+    },
+    {
+        "label": "WSGI_APPLICATION",
+        "kind": 5,
+        "importPath": "Anand_dham.settings",
+        "description": "Anand_dham.settings",
+        "peekOfCode": "WSGI_APPLICATION = 'Anand_dham.wsgi.application'\n# Database\n# https://docs.djangoproject.com/en/5.2/ref/settings/#databases\nDATABASES = {\n    'default': {\n        'ENGINE': 'django.db.backends.sqlite3',\n        'NAME': BASE_DIR / 'db.sqlite3',\n    }\n}\n# Password validation",
+        "detail": "Anand_dham.settings",
+        "documentation": {}
+    },
+    {
+        "label": "DATABASES",
+        "kind": 5,
+        "importPath": "Anand_dham.settings",
+        "description": "Anand_dham.settings",
+        "peekOfCode": "DATABASES = {\n    'default': {\n        'ENGINE': 'django.db.backends.sqlite3',\n        'NAME': BASE_DIR / 'db.sqlite3',\n    }\n}\n# Password validation\n# https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators\nAUTH_PASSWORD_VALIDATORS = [\n    {",
+        "detail": "Anand_dham.settings",
+        "documentation": {}
+    },
+    {
+        "label": "AUTH_PASSWORD_VALIDATORS",
+        "kind": 5,
+        "importPath": "Anand_dham.settings",
+        "description": "Anand_dham.settings",
+        "peekOfCode": "AUTH_PASSWORD_VALIDATORS = [\n    {\n        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',\n    },\n    {\n        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',\n    },\n    {\n        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',\n    },",
+        "detail": "Anand_dham.settings",
+        "documentation": {}
+    },
+    {
+        "label": "LANGUAGE_CODE",
+        "kind": 5,
+        "importPath": "Anand_dham.settings",
+        "description": "Anand_dham.settings",
+        "peekOfCode": "LANGUAGE_CODE = 'en-us'\nTIME_ZONE = 'UTC'\nUSE_I18N = True\nUSE_TZ = True\n# Static files (CSS, JavaScript, Images)\n# https://docs.djangoproject.com/en/5.2/howto/static-files/\nSTATIC_URL = 'static/'\n# Default primary key field type\n# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field\nDEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'",
+        "detail": "Anand_dham.settings",
+        "documentation": {}
+    },
+    {
+        "label": "TIME_ZONE",
+        "kind": 5,
+        "importPath": "Anand_dham.settings",
+        "description": "Anand_dham.settings",
+        "peekOfCode": "TIME_ZONE = 'UTC'\nUSE_I18N = True\nUSE_TZ = True\n# Static files (CSS, JavaScript, Images)\n# https://docs.djangoproject.com/en/5.2/howto/static-files/\nSTATIC_URL = 'static/'\n# Default primary key field type\n# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field\nDEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'\nimport os",
+        "detail": "Anand_dham.settings",
+        "documentation": {}
+    },
+    {
+        "label": "USE_I18N",
+        "kind": 5,
+        "importPath": "Anand_dham.settings",
+        "description": "Anand_dham.settings",
+        "peekOfCode": "USE_I18N = True\nUSE_TZ = True\n# Static files (CSS, JavaScript, Images)\n# https://docs.djangoproject.com/en/5.2/howto/static-files/\nSTATIC_URL = 'static/'\n# Default primary key field type\n# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field\nDEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'\nimport os\nSTATIC_URL = '/static/'",
+        "detail": "Anand_dham.settings",
+        "documentation": {}
+    },
+    {
+        "label": "USE_TZ",
+        "kind": 5,
+        "importPath": "Anand_dham.settings",
+        "description": "Anand_dham.settings",
+        "peekOfCode": "USE_TZ = True\n# Static files (CSS, JavaScript, Images)\n# https://docs.djangoproject.com/en/5.2/howto/static-files/\nSTATIC_URL = 'static/'\n# Default primary key field type\n# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field\nDEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'\nimport os\nSTATIC_URL = '/static/'\n# Additional locations of static files",
+        "detail": "Anand_dham.settings",
+        "documentation": {}
+    },
+    {
+        "label": "STATIC_URL",
+        "kind": 5,
+        "importPath": "Anand_dham.settings",
+        "description": "Anand_dham.settings",
+        "peekOfCode": "STATIC_URL = 'static/'\n# Default primary key field type\n# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field\nDEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'\nimport os\nSTATIC_URL = '/static/'\n# Additional locations of static files\nSTATICFILES_DIRS = [\n    os.path.join(BASE_DIR, 'static'),\n]",
+        "detail": "Anand_dham.settings",
+        "documentation": {}
+    },
+    {
+        "label": "DEFAULT_AUTO_FIELD",
+        "kind": 5,
+        "importPath": "Anand_dham.settings",
+        "description": "Anand_dham.settings",
+        "peekOfCode": "DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'\nimport os\nSTATIC_URL = '/static/'\n# Additional locations of static files\nSTATICFILES_DIRS = [\n    os.path.join(BASE_DIR, 'static'),\n]\nMEDIA_URL = '/media/'\nMEDIA_ROOT = BASE_DIR / 'media'\n# Directory where static files will be collected (for production)",
+        "detail": "Anand_dham.settings",
+        "documentation": {}
+    },
+    {
+        "label": "STATIC_URL",
+        "kind": 5,
+        "importPath": "Anand_dham.settings",
+        "description": "Anand_dham.settings",
+        "peekOfCode": "STATIC_URL = '/static/'\n# Additional locations of static files\nSTATICFILES_DIRS = [\n    os.path.join(BASE_DIR, 'static'),\n]\nMEDIA_URL = '/media/'\nMEDIA_ROOT = BASE_DIR / 'media'\n# Directory where static files will be collected (for production)\nSTATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')\n# Username (leave blank to use 'admin'): aanand_dham121@gmail.com",
+        "detail": "Anand_dham.settings",
+        "documentation": {}
+    },
+    {
+        "label": "STATICFILES_DIRS",
+        "kind": 5,
+        "importPath": "Anand_dham.settings",
+        "description": "Anand_dham.settings",
+        "peekOfCode": "STATICFILES_DIRS = [\n    os.path.join(BASE_DIR, 'static'),\n]\nMEDIA_URL = '/media/'\nMEDIA_ROOT = BASE_DIR / 'media'\n# Directory where static files will be collected (for production)\nSTATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')\n# Username (leave blank to use 'admin'): aanand_dham121@gmail.com\n# Email address: aanand_dham121@gmail.com\n# Password: admin_aanand_dham@$&e-com@$&121",
+        "detail": "Anand_dham.settings",
+        "documentation": {}
+    },
+    {
+        "label": "MEDIA_URL",
+        "kind": 5,
+        "importPath": "Anand_dham.settings",
+        "description": "Anand_dham.settings",
+        "peekOfCode": "MEDIA_URL = '/media/'\nMEDIA_ROOT = BASE_DIR / 'media'\n# Directory where static files will be collected (for production)\nSTATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')\n# Username (leave blank to use 'admin'): aanand_dham121@gmail.com\n# Email address: aanand_dham121@gmail.com\n# Password: admin_aanand_dham@$&e-com@$&121",
+        "detail": "Anand_dham.settings",
+        "documentation": {}
+    },
+    {
+        "label": "MEDIA_ROOT",
+        "kind": 5,
+        "importPath": "Anand_dham.settings",
+        "description": "Anand_dham.settings",
+        "peekOfCode": "MEDIA_ROOT = BASE_DIR / 'media'\n# Directory where static files will be collected (for production)\nSTATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')\n# Username (leave blank to use 'admin'): aanand_dham121@gmail.com\n# Email address: aanand_dham121@gmail.com\n# Password: admin_aanand_dham@$&e-com@$&121",
+        "detail": "Anand_dham.settings",
+        "documentation": {}
+    },
+    {
+        "label": "STATIC_ROOT",
+        "kind": 5,
+        "importPath": "Anand_dham.settings",
+        "description": "Anand_dham.settings",
+        "peekOfCode": "STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')\n# Username (leave blank to use 'admin'): aanand_dham121@gmail.com\n# Email address: aanand_dham121@gmail.com\n# Password: admin_aanand_dham@$&e-com@$&121",
+        "detail": "Anand_dham.settings",
+        "documentation": {}
+    },
+    {
+        "label": "urlpatterns",
+        "kind": 5,
+        "importPath": "Anand_dham.urls",
+        "description": "Anand_dham.urls",
+        "peekOfCode": "urlpatterns = [\n    path('admin/', admin.site.urls),\n    path('', include('App.urls')), \n] \nif settings.DEBUG: urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)",
+        "detail": "Anand_dham.urls",
+        "documentation": {}
+    },
+    {
+        "label": "application",
+        "kind": 5,
+        "importPath": "Anand_dham.wsgi",
+        "description": "Anand_dham.wsgi",
+        "peekOfCode": "application = get_wsgi_application()",
+        "detail": "Anand_dham.wsgi",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0001_initial",
+        "description": "App.migrations.0001_initial",
+        "peekOfCode": "class Migration(migrations.Migration):\n    initial = True\n    dependencies = [\n    ]\n    operations = [\n        migrations.CreateModel(\n            name='HomeSlider',\n            fields=[\n                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),\n                ('name', models.CharField(max_length=255)),",
+        "detail": "App.migrations.0001_initial",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0002_homeslider_coupon_code",
+        "description": "App.migrations.0002_homeslider_coupon_code",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('App', '0001_initial'),\n    ]\n    operations = [\n        migrations.AddField(\n            model_name='homeslider',\n            name='coupon_code',\n            field=models.CharField(default=1, max_length=15),\n            preserve_default=False,",
+        "detail": "App.migrations.0002_homeslider_coupon_code",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0003_ananddham_image_gallary",
+        "description": "App.migrations.0003_ananddham_image_gallary",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('App', '0002_homeslider_coupon_code'),\n    ]\n    operations = [\n        migrations.CreateModel(\n            name='AnandDham_image_gallary',\n            fields=[\n                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),\n                ('img_name', models.CharField(max_length=100)),",
+        "detail": "App.migrations.0003_ananddham_image_gallary",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0004_remove_ananddham_image_gallary_description",
+        "description": "App.migrations.0004_remove_ananddham_image_gallary_description",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('App', '0003_ananddham_image_gallary'),\n    ]\n    operations = [\n        migrations.RemoveField(\n            model_name='ananddham_image_gallary',\n            name='description',\n        ),\n    ]",
+        "detail": "App.migrations.0004_remove_ananddham_image_gallary_description",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0005_ananddham_videos_gallary",
+        "description": "App.migrations.0005_ananddham_videos_gallary",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('App', '0004_remove_ananddham_image_gallary_description'),\n    ]\n    operations = [\n        migrations.CreateModel(\n            name='AnandDham_videos_gallary',\n            fields=[\n                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),\n                ('img_name', models.CharField(max_length=100)),",
+        "detail": "App.migrations.0005_ananddham_videos_gallary",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0006_aananddhamproduct",
+        "description": "App.migrations.0006_aananddhamproduct",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('App', '0005_ananddham_videos_gallary'),\n    ]\n    operations = [\n        migrations.CreateModel(\n            name='AanandDhamProduct',\n            fields=[\n                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),\n                ('product_name', models.CharField(max_length=200)),",
+        "detail": "App.migrations.0006_aananddhamproduct",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0007_aananddhamcategory_aananddhamproduct_category",
+        "description": "App.migrations.0007_aananddhamcategory_aananddhamproduct_category",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('App', '0006_aananddhamproduct'),\n    ]\n    operations = [\n        migrations.CreateModel(\n            name='AanandDhamCategory',\n            fields=[\n                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),\n                ('name', models.CharField(max_length=100, unique=True)),",
+        "detail": "App.migrations.0007_aananddhamcategory_aananddhamproduct_category",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0008_aananddhamproduct_typeofproduct",
+        "description": "App.migrations.0008_aananddhamproduct_typeofproduct",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('App', '0007_aananddhamcategory_aananddhamproduct_category'),\n    ]\n    operations = [\n        migrations.AddField(\n            model_name='aananddhamproduct',\n            name='typeofproduct',\n            field=models.CharField(choices=[('best_seller', 'Best Seller'), ('normal', 'Normal')], default='normal', max_length=20),\n        ),",
+        "detail": "App.migrations.0008_aananddhamproduct_typeofproduct",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0009_aananddhamproduct_slug",
+        "description": "App.migrations.0009_aananddhamproduct_slug",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('App', '0008_aananddhamproduct_typeofproduct'),\n    ]\n    operations = [\n        migrations.AddField(\n            model_name='aananddhamproduct',\n            name='slug',\n            field=models.SlugField(blank=True, null=True, unique=True),\n        ),",
+        "detail": "App.migrations.0009_aananddhamproduct_slug",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0010_user_registration_useraddress",
+        "description": "App.migrations.0010_user_registration_useraddress",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('App', '0009_aananddhamproduct_slug'),\n    ]\n    operations = [\n        migrations.CreateModel(\n            name='user_registration',\n            fields=[\n                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),\n                ('usertype', models.CharField(choices=[('User', 'User'), ('Aanand_Dham', 'Aanand_Dham'), ('Other', 'Other')], default='User', max_length=20)),",
+        "detail": "App.migrations.0010_user_registration_useraddress",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0011_alter_user_registration_typeofgender_and_more",
+        "description": "App.migrations.0011_alter_user_registration_typeofgender_and_more",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('App', '0010_user_registration_useraddress'),\n    ]\n    operations = [\n        migrations.AlterField(\n            model_name='user_registration',\n            name='typeofgender',\n            field=models.CharField(blank=True, choices=[('Male', 'Male'), ('Female', 'Female'), ('Other', 'Other')], default='Male', max_length=20, null=True),\n        ),",
+        "detail": "App.migrations.0011_alter_user_registration_typeofgender_and_more",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0012_alter_user_registration_user_phone",
+        "description": "App.migrations.0012_alter_user_registration_user_phone",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('App', '0011_alter_user_registration_typeofgender_and_more'),\n    ]\n    operations = [\n        migrations.AlterField(\n            model_name='user_registration',\n            name='user_phone',\n            field=models.BigIntegerField(blank=True, null=True),\n        ),",
+        "detail": "App.migrations.0012_alter_user_registration_user_phone",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0013_user_registration_user_password",
+        "description": "App.migrations.0013_user_registration_user_password",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('App', '0012_alter_user_registration_user_phone'),\n    ]\n    operations = [\n        migrations.AddField(\n            model_name='user_registration',\n            name='user_password',\n            field=models.CharField(default=1, max_length=128),\n            preserve_default=False,",
+        "detail": "App.migrations.0013_user_registration_user_password",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0014_cart",
+        "description": "App.migrations.0014_cart",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('App', '0013_user_registration_user_password'),\n    ]\n    operations = [\n        migrations.CreateModel(\n            name='Cart',\n            fields=[\n                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),\n                ('quantity', models.PositiveIntegerField(default=1)),",
+        "detail": "App.migrations.0014_cart",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0015_cart_created_at",
+        "description": "App.migrations.0015_cart_created_at",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('App', '0014_cart'),\n    ]\n    operations = [\n        migrations.AddField(\n            model_name='cart',\n            name='created_at',\n            field=models.DateTimeField(default=django.utils.timezone.now),\n        ),",
+        "detail": "App.migrations.0015_cart_created_at",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0016_user_registration_user_pincode",
+        "description": "App.migrations.0016_user_registration_user_pincode",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('App', '0015_cart_created_at'),\n    ]\n    operations = [\n        migrations.AddField(\n            model_name='user_registration',\n            name='user_pincode',\n            field=models.CharField(blank=True, max_length=6, null=True),\n        ),",
+        "detail": "App.migrations.0016_user_registration_user_pincode",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0017_user_registration_user_gender",
+        "description": "App.migrations.0017_user_registration_user_gender",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('App', '0016_user_registration_user_pincode'),\n    ]\n    operations = [\n        migrations.AddField(\n            model_name='user_registration',\n            name='user_gender',\n            field=models.CharField(choices=[('Male', 'Male'), ('Female', 'Female'), ('Other', 'Other')], default='Male', max_length=10),\n        ),",
+        "detail": "App.migrations.0017_user_registration_user_gender",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0018_alter_user_registration_user_bod",
+        "description": "App.migrations.0018_alter_user_registration_user_bod",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('App', '0017_user_registration_user_gender'),\n    ]\n    operations = [\n        migrations.AlterField(\n            model_name='user_registration',\n            name='user_bod',\n            field=models.DateField(blank=True, null=True),\n        ),",
+        "detail": "App.migrations.0018_alter_user_registration_user_bod",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0019_user_registration_user_profile_img",
+        "description": "App.migrations.0019_user_registration_user_profile_img",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('App', '0018_alter_user_registration_user_bod'),\n    ]\n    operations = [\n        migrations.AddField(\n            model_name='user_registration',\n            name='user_profile_img',\n            field=models.ImageField(default=1, upload_to='user_profile_images'),\n            preserve_default=False,",
+        "detail": "App.migrations.0019_user_registration_user_profile_img",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0020_alter_user_registration_user_profile_img",
+        "description": "App.migrations.0020_alter_user_registration_user_profile_img",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('App', '0019_user_registration_user_profile_img'),\n    ]\n    operations = [\n        migrations.AlterField(\n            model_name='user_registration',\n            name='user_profile_img',\n            field=models.ImageField(blank=True, null=True, upload_to='user_profile_images'),\n        ),",
+        "detail": "App.migrations.0020_alter_user_registration_user_profile_img",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0021_couponcode",
+        "description": "App.migrations.0021_couponcode",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('App', '0020_alter_user_registration_user_profile_img'),\n    ]\n    operations = [\n        migrations.CreateModel(\n            name='CouponCode',\n            fields=[\n                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),\n                ('coupon_name', models.CharField(max_length=100)),",
+        "detail": "App.migrations.0021_couponcode",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0022_couponcode_price_off",
+        "description": "App.migrations.0022_couponcode_price_off",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('App', '0021_couponcode'),\n    ]\n    operations = [\n        migrations.AddField(\n            model_name='couponcode',\n            name='price_off',\n            field=models.IntegerField(default=1, max_length=10),\n            preserve_default=False,",
+        "detail": "App.migrations.0022_couponcode_price_off",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "App.migrations.0023_order",
+        "description": "App.migrations.0023_order",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('App', '0022_couponcode_price_off'),\n    ]\n    operations = [\n        migrations.CreateModel(\n            name='Order',\n            fields=[\n                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),\n                ('quantity', models.PositiveIntegerField(default=1)),",
+        "detail": "App.migrations.0023_order",
+        "documentation": {}
+    },
+    {
+        "label": "AanandDhamProductAdmin",
+        "kind": 6,
+        "importPath": "App.admin",
+        "description": "App.admin",
+        "peekOfCode": "class AanandDhamProductAdmin(admin.ModelAdmin):\n    list_display = ('product_name', 'category', 'product_quantity', 'typeofproduct', 'slug')\nfrom django.contrib import admin\nfrom .models import user_registration, UserAddress\n# Inline admin to add multiple addresses within user_registration in admin\nclass UserAddressInline(admin.TabularInline):  \n    model = UserAddress\n    extra = 1  \n# Main admin for user_registration\n@admin.register(user_registration)",
+        "detail": "App.admin",
+        "documentation": {}
+    },
+    {
+        "label": "UserAddressInline",
+        "kind": 6,
+        "importPath": "App.admin",
+        "description": "App.admin",
+        "peekOfCode": "class UserAddressInline(admin.TabularInline):  \n    model = UserAddress\n    extra = 1  \n# Main admin for user_registration\n@admin.register(user_registration)\nclass UserRegistrationAdmin(admin.ModelAdmin):\n    list_display = ('full_name', 'user_email', 'usertype', 'user_phone', 'user_city', 'user_created_at')\n    search_fields = ('full_name', 'user_email', 'user_city', 'user_state')\n    list_filter = ('usertype', 'typeofgender', 'user_state')\n    inlines = [UserAddressInline]  ",
+        "detail": "App.admin",
+        "documentation": {}
+    },
+    {
+        "label": "UserRegistrationAdmin",
+        "kind": 6,
+        "importPath": "App.admin",
+        "description": "App.admin",
+        "peekOfCode": "class UserRegistrationAdmin(admin.ModelAdmin):\n    list_display = ('full_name', 'user_email', 'usertype', 'user_phone', 'user_city', 'user_created_at')\n    search_fields = ('full_name', 'user_email', 'user_city', 'user_state')\n    list_filter = ('usertype', 'typeofgender', 'user_state')\n    inlines = [UserAddressInline]  \n# Optional: If you want to manage UserAddress separately\n@admin.register(UserAddress)\nclass UserAddressAdmin(admin.ModelAdmin):\n    list_display = ('user', 'landmark', 'address')\n    search_fields = ('landmark', 'address', 'user__full_name')",
+        "detail": "App.admin",
+        "documentation": {}
+    },
+    {
+        "label": "UserAddressAdmin",
+        "kind": 6,
+        "importPath": "App.admin",
+        "description": "App.admin",
+        "peekOfCode": "class UserAddressAdmin(admin.ModelAdmin):\n    list_display = ('user', 'landmark', 'address')\n    search_fields = ('landmark', 'address', 'user__full_name')",
+        "detail": "App.admin",
+        "documentation": {}
+    },
+    {
+        "label": "AppConfig",
+        "kind": 6,
+        "importPath": "App.apps",
+        "description": "App.apps",
+        "peekOfCode": "class AppConfig(AppConfig):\n    default_auto_field = 'django.db.models.BigAutoField'\n    name = 'App'",
+        "detail": "App.apps",
+        "documentation": {}
+    },
+    {
+        "label": "user_login_required",
+        "kind": 2,
+        "importPath": "App.decorators",
+        "description": "App.decorators",
+        "peekOfCode": "def user_login_required(view_func):\n    def wrapper(request, *args, **kwargs):\n        if not request.session.get('user_id'):\n            messages.warning(request, \"Login required to access this page.\")\n            return redirect('user_login')\n        return view_func(request, *args, **kwargs)\n    return wrapper",
+        "detail": "App.decorators",
+        "documentation": {}
+    },
+    {
+        "label": "user_registration",
+        "kind": 6,
+        "importPath": "App.models",
+        "description": "App.models",
+        "peekOfCode": "class user_registration(models.Model):\n    USER_GENDER_CHOICES = [\n        ('Male', 'Male'),\n        ('Female', 'Female'),\n        ('Other', 'Other')\n    ]\n    USER_TYPE = [\n        ('User', 'User'),\n        ('Aanand_Dham', 'Aanand_Dham'),\n        ('Other', 'Other')",
+        "detail": "App.models",
+        "documentation": {}
+    },
+    {
+        "label": "UserAddress",
+        "kind": 6,
+        "importPath": "App.models",
+        "description": "App.models",
+        "peekOfCode": "class UserAddress(models.Model):\n    user = models.ForeignKey(user_registration, related_name='addresses', on_delete=models.CASCADE)\n    landmark = models.CharField(max_length=500, null=True, blank=True)\n    address = models.CharField(max_length=500,null=True, blank=True)\n    def __str__(self):\n        return f\"{self.landmark} - {self.address}\"\nclass HomeSlider(models.Model):\n    name = models.CharField(max_length=255)\n    coupon_code = models.CharField(max_length=15)\n    image = models.ImageField(upload_to='home_sliders/')",
+        "detail": "App.models",
+        "documentation": {}
+    },
+    {
+        "label": "HomeSlider",
+        "kind": 6,
+        "importPath": "App.models",
+        "description": "App.models",
+        "peekOfCode": "class HomeSlider(models.Model):\n    name = models.CharField(max_length=255)\n    coupon_code = models.CharField(max_length=15)\n    image = models.ImageField(upload_to='home_sliders/')\n    created_at = models.DateTimeField(default=timezone.now)\n    description = models.TextField(blank=True)\n    def __str__(self):\n        return self.name\nclass AnandDham_image_gallary(models.Model):\n    img_name = models.CharField(max_length=100)",
+        "detail": "App.models",
+        "documentation": {}
+    },
+    {
+        "label": "AnandDham_image_gallary",
+        "kind": 6,
+        "importPath": "App.models",
+        "description": "App.models",
+        "peekOfCode": "class AnandDham_image_gallary(models.Model):\n    img_name = models.CharField(max_length=100)\n    image = models.ImageField(upload_to='anand_dham_image_gallary')\n    img_description = models.TextField()\n    created_at = models.DateTimeField(default=timezone.now)\n    def __str__(self):\n        return self.img_name\nclass AnandDham_videos_gallary(models.Model):\n    img_name = models.CharField(max_length=100)\n    video_file = models.FileField(upload_to='videos/')",
+        "detail": "App.models",
+        "documentation": {}
+    },
+    {
+        "label": "AnandDham_videos_gallary",
+        "kind": 6,
+        "importPath": "App.models",
+        "description": "App.models",
+        "peekOfCode": "class AnandDham_videos_gallary(models.Model):\n    img_name = models.CharField(max_length=100)\n    video_file = models.FileField(upload_to='videos/')\n    img_description = models.TextField()\n    created_at = models.DateTimeField(default=timezone.now)\n    def __str__(self):\n        return self.img_name\n# Models Product Section .... \nfrom django.utils.text import slugify\nclass AanandDhamCategory(models.Model):",
+        "detail": "App.models",
+        "documentation": {}
+    },
+    {
+        "label": "AanandDhamCategory",
+        "kind": 6,
+        "importPath": "App.models",
+        "description": "App.models",
+        "peekOfCode": "class AanandDhamCategory(models.Model):\n    name = models.CharField(max_length=100, unique=True)\n    image = models.ImageField(upload_to='aanand_dham/categories/', blank=True, null=True)\n    created_at = models.DateTimeField(default=timezone.now)\n    def __str__(self):\n        return self.name\nclass AanandDhamProduct(models.Model):\n    PRODUCT_TYPE_CHOICES = [\n        ('best_seller', 'Best Seller'), \n        ('normal', 'Normal'),",
+        "detail": "App.models",
+        "documentation": {}
+    },
+    {
+        "label": "AanandDhamProduct",
+        "kind": 6,
+        "importPath": "App.models",
+        "description": "App.models",
+        "peekOfCode": "class AanandDhamProduct(models.Model):\n    PRODUCT_TYPE_CHOICES = [\n        ('best_seller', 'Best Seller'), \n        ('normal', 'Normal'),\n    ]\n    category = models.ForeignKey('AanandDhamCategory', on_delete=models.CASCADE, related_name='products')\n    product_name = models.CharField(max_length=200)\n    product_image_1 = models.ImageField(upload_to='aanand_dham/products/', verbose_name=\"Main Image\")\n    product_image_2 = models.ImageField(upload_to='aanand_dham/products/', verbose_name=\"Second Image\")\n    product_image_3 = models.ImageField(upload_to='aanand_dham/products/', blank=True, null=True)",
+        "detail": "App.models",
+        "documentation": {}
+    },
+    {
+        "label": "Cart",
+        "kind": 6,
+        "importPath": "App.models",
+        "description": "App.models",
+        "peekOfCode": "class Cart(models.Model):\n    user = models.ForeignKey(user_registration, on_delete=models.CASCADE)\n    product = models.ForeignKey(AanandDhamProduct, on_delete=models.CASCADE)\n    quantity = models.PositiveIntegerField(default=1)\n    added_at = models.DateTimeField(auto_now_add=True)\n    created_at = models.DateTimeField(default=timezone.now)\n    class Meta:\n        unique_together = ('user', 'product')  # Prevent duplicate entries\n    def __str__(self):\n        return f\"{self.user.full_name} - {self.product.product_name} - {self.quantity}\"",
+        "detail": "App.models",
+        "documentation": {}
+    },
+    {
+        "label": "CouponCode",
+        "kind": 6,
+        "importPath": "App.models",
+        "description": "App.models",
+        "peekOfCode": "class CouponCode(models.Model):\n    category = models.ForeignKey('AanandDhamCategory', on_delete=models.CASCADE)\n    price_off = models.IntegerField(max_length=10)\n    coupon_name = models.CharField(max_length=100)\n    created_at = models.DateTimeField(default=timezone.now)\n    end_date = models.DateField()\n    def __str__(self):\n        return f\"{self.category} - {self.coupon_name} - {self.price_off}\"\nfrom django.db import models\nfrom django.utils import timezone",
+        "detail": "App.models",
+        "documentation": {}
+    },
+    {
+        "label": "Order",
+        "kind": 6,
+        "importPath": "App.models",
+        "description": "App.models",
+        "peekOfCode": "class Order(models.Model):\n    PAYMENT_METHOD_CHOICES = [\n        ('COD', 'Cash on Delivery'),\n        ('UPI', 'UPI'),\n        ('CARD', 'Card'),\n    ]\n    PAYMENT_STATUS_CHOICES = [\n        ('PENDING', 'Pending'),\n        ('PAID', 'Paid'),\n        ('FAILED', 'Failed'),",
+        "detail": "App.models",
+        "documentation": {}
+    },
+    {
+        "label": "urlpatterns",
+        "kind": 5,
+        "importPath": "App.urls",
+        "description": "App.urls",
+        "peekOfCode": "urlpatterns = [ \n    path('user_login', views.user_login, name='user_login'),\n    path('user_registration', views.register_user, name='user_registration'),\n    path('user_logout', views.user_logout, name='user_logout'),\n    path('user_profile', views.user_profile , name='user_profile'),\n    path('user_base', views.user_base, name='user_base'),\n    path('', views.index , name='index'),\n    path('KhakaraProducts', views.KhakaraProducts, name='KhakaraProducts'),\n    path('PotteryProducts', views.PotteryProducts, name='PotteryProducts'),\n    path('VegetablesProducts', views.VegetablesProducts, name='VegetablesProducts'),",
+        "detail": "App.urls",
+        "documentation": {}
+    },
+    {
+        "label": "user_base",
+        "kind": 2,
+        "importPath": "App.views",
+        "description": "App.views",
+        "peekOfCode": "def user_base(request):\n    return render(request, 'user_temp/user_base.html')\ndef user_login(request):\n    if request.method == 'POST':\n        email = request.POST.get('email')\n        password = request.POST.get('password')\n        try:\n            user = user_registration.objects.get(user_email=email)\n            if check_password(password, user.user_password):\n                # Store user ID in session (or other auth method)",
+        "detail": "App.views",
+        "documentation": {}
+    },
+    {
+        "label": "user_login",
+        "kind": 2,
+        "importPath": "App.views",
+        "description": "App.views",
+        "peekOfCode": "def user_login(request):\n    if request.method == 'POST':\n        email = request.POST.get('email')\n        password = request.POST.get('password')\n        try:\n            user = user_registration.objects.get(user_email=email)\n            if check_password(password, user.user_password):\n                # Store user ID in session (or other auth method)\n                request.session['user_id'] = user.id\n                messages.success(request, f\"Welcome, {user.full_name}\")",
+        "detail": "App.views",
+        "documentation": {}
+    },
+    {
+        "label": "user_logout",
+        "kind": 2,
+        "importPath": "App.views",
+        "description": "App.views",
+        "peekOfCode": "def user_logout(request):\n    request.session.flush()\n    messages.success(request, \"Logged out successfully.\")\n    return redirect('user_login')\ndef register_user(request):\n    if request.method == 'POST':\n        full_name = request.POST.get('fullName')\n        email = request.POST.get('email')\n        phone = request.POST.get('user_phone')\n        password = request.POST.get('password')",
+        "detail": "App.views",
+        "documentation": {}
+    },
+    {
+        "label": "register_user",
+        "kind": 2,
+        "importPath": "App.views",
+        "description": "App.views",
+        "peekOfCode": "def register_user(request):\n    if request.method == 'POST':\n        full_name = request.POST.get('fullName')\n        email = request.POST.get('email')\n        phone = request.POST.get('user_phone')\n        password = request.POST.get('password')\n        # Check if email or phone already exists\n        if user_registration.objects.filter(Q(user_email=email) | Q(user_phone=phone)).exists():\n            messages.error(request, \"Email or phone number already exists.\")\n            return render(request, 'user_temp/user_registration.html')",
+        "detail": "App.views",
+        "documentation": {}
+    },
+    {
+        "label": "user_profile",
+        "kind": 2,
+        "importPath": "App.views",
+        "description": "App.views",
+        "peekOfCode": "def user_profile(request):\n    user = user_registration.objects.get(id=request.session['user_id'])\n    # Total cart items count\n    cart_count = Cart.objects.filter(user=user).aggregate(total=Sum('quantity'))['total'] or 0\n    # Fetch addresses for the user\n    addresses = UserAddress.objects.filter(user=user)\n    return render(\n        request,\n        'user_temp/user_profile.html',\n        {",
+        "detail": "App.views",
+        "documentation": {}
+    },
+    {
+        "label": "index",
+        "kind": 2,
+        "importPath": "App.views",
+        "description": "App.views",
+        "peekOfCode": "def index(request):\n    sliders = HomeSlider.objects.all()\n    aanand_dham_images = AnandDham_image_gallary.objects.all()\n    # Fetch Khakara products.....\n    try:\n        khakara_category = AanandDhamCategory.objects.get(name__iexact=\"Khakara\")\n        khakara_products = AanandDhamProduct.objects.filter(category=khakara_category).order_by('?')[:8]\n    except AanandDhamCategory.DoesNotExist:\n        khakara_products = []\n    # Fetch Pottery products.....",
+        "detail": "App.views",
+        "documentation": {}
+    },
+    {
+        "label": "KhakaraProducts",
+        "kind": 2,
+        "importPath": "App.views",
+        "description": "App.views",
+        "peekOfCode": "def KhakaraProducts(request):\n    all_imagse = AnandDham_image_gallary.objects.all() \n    all_products = AanandDhamProduct.objects.exclude(category__name='Khakara').order_by('?')[:20]\n    try: \n        all_khakara_category = AanandDhamCategory.objects.get(name__iexact=\"Khakara\")\n        all_khakara_products = AanandDhamProduct.objects.filter(category=all_khakara_category).order_by('?')\n    except AanandDhamCategory.DoesNotExist:\n        all_khakara_products = []\n    try:\n        khakhra_category = AanandDhamCategory.objects.get(name__iexact=\"Khakara\")",
+        "detail": "App.views",
+        "documentation": {}
+    },
+    {
+        "label": "PotteryProducts",
+        "kind": 2,
+        "importPath": "App.views",
+        "description": "App.views",
+        "peekOfCode": "def PotteryProducts(request):\n    all_imagse =  AnandDham_image_gallary.objects.all() \n    # all_products = AanandDhamProduct.objects.all().order_by('?')[:20]\n    all_products = AanandDhamProduct.objects.exclude(category__name='Pottery').order_by('?')[:20]\n    # All Pottery Products (random order)\n    try:\n        all_pottery_category = AanandDhamCategory.objects.get(name__iexact=\"Pottery\")\n        all_pottery_productd = AanandDhamProduct.objects.filter(category=all_pottery_category).order_by('?')\n    except AanandDhamCategory.DoesNotExist:\n        all_pottery_productd = []",
+        "detail": "App.views",
+        "documentation": {}
+    },
+    {
+        "label": "VegetablesProducts",
+        "kind": 2,
+        "importPath": "App.views",
+        "description": "App.views",
+        "peekOfCode": "def VegetablesProducts(request):\n    all_products = AanandDhamProduct.objects.exclude(category__name='Vegetables').order_by('?')[:20]\n    try:\n        all_vegetable_category = AanandDhamCategory.objects.get(name__iexact=\"Vegetables\")\n        all_vegetable_productd = AanandDhamProduct.objects.filter(category=all_vegetable_category).order_by('?')\n    except AanandDhamCategory.DoesNotExist:\n        all_vegetable_productd = []\n    try:\n        vegetable_category = AanandDhamCategory.objects.get(name__iexact=\"Vegetables\")\n        vegetable_products = AanandDhamProduct.objects.filter(",
+        "detail": "App.views",
+        "documentation": {}
+    },
+    {
+        "label": "OtherProduct",
+        "kind": 2,
+        "importPath": "App.views",
+        "description": "App.views",
+        "peekOfCode": "def OtherProduct(request):\n     # Best Seller vegetable Products (limit 8)\n    try:\n        other_category = AanandDhamCategory.objects.get(name__iexact=\"Others\")\n        other_products = AanandDhamProduct.objects.filter(\n            category=other_category,\n            typeofproduct='best_seller'\n        ).order_by('?')[:8]\n    except AanandDhamCategory.DoesNotExist:\n        other_products = []",
+        "detail": "App.views",
+        "documentation": {}
+    },
+    {
+        "label": "MainProduct",
+        "kind": 2,
+        "importPath": "App.views",
+        "description": "App.views",
+        "peekOfCode": "def MainProduct(request):\n    all_imagse =  AnandDham_image_gallary.objects.all().order_by('?')\n    all_videos = AnandDham_videos_gallary.objects.all().order_by('?')[:1]\n    all_Mainproducts  = AanandDhamProduct.objects.all().order_by('?')[:40]\n    # Best Seller vegetable Products (limit 8)\n    try:\n        vegetable_products = AanandDhamProduct.objects.filter(\n            typeofproduct='best_seller'\n        ).order_by('?')\n    except AanandDhamCategory.DoesNotExist:",
+        "detail": "App.views",
+        "documentation": {}
+    },
+    {
+        "label": "ProductDetail",
+        "kind": 2,
+        "importPath": "App.views",
+        "description": "App.views",
+        "peekOfCode": "def ProductDetail(request, slug):\n    product = AanandDhamProduct.objects.get(slug=slug)\n    user_id = request.session.get('user_id')\n    product_in_cart = False\n    cart_quantity = 1  # default\n    if user_id:\n        user = user_registration.objects.filter(id=user_id).first()\n        cart_item = Cart.objects.filter(user=user, product=product).first()\n        if cart_item:\n            product_in_cart = True",
+        "detail": "App.views",
+        "documentation": {}
+    },
+    {
+        "label": "UserCarts",
+        "kind": 2,
+        "importPath": "App.views",
+        "description": "App.views",
+        "peekOfCode": "def UserCarts(request):\n    return render(request, 'user_temp/user_carts.html')\ndef add_to_cart(request):\n    if request.method == 'POST':\n        if not request.session.get('user_id'):\n            return JsonResponse({'status': 'not_logged_in'})\n        product_id = request.POST.get('product_id')\n        quantity = int(request.POST.get('quantity', 1))  # 🔥 get quantity from form\n        user_id = request.session['user_id']\n        try:",
+        "detail": "App.views",
+        "documentation": {}
+    },
+    {
+        "label": "add_to_cart",
+        "kind": 2,
+        "importPath": "App.views",
+        "description": "App.views",
+        "peekOfCode": "def add_to_cart(request):\n    if request.method == 'POST':\n        if not request.session.get('user_id'):\n            return JsonResponse({'status': 'not_logged_in'})\n        product_id = request.POST.get('product_id')\n        quantity = int(request.POST.get('quantity', 1))  # 🔥 get quantity from form\n        user_id = request.session['user_id']\n        try:\n            user = user_registration.objects.get(id=user_id)\n            product = AanandDhamProduct.objects.get(id=product_id)",
+        "detail": "App.views",
+        "documentation": {}
+    },
+    {
+        "label": "remove_from_cart",
+        "kind": 2,
+        "importPath": "App.views",
+        "description": "App.views",
+        "peekOfCode": "def remove_from_cart(request):\n    if not request.session.get('user_id'):\n        return JsonResponse({'status': 'not_logged_in'})\n    product_id = request.POST.get('product_id')\n    user_id = request.session['user_id']\n    try:\n        user = user_registration.objects.get(id=user_id)\n        product = AanandDhamProduct.objects.get(id=product_id)\n        Cart.objects.filter(user=user, product=product).delete()\n        return JsonResponse({'status': 'removed'})",
+        "detail": "App.views",
+        "documentation": {}
+    },
+    {
+        "label": "Checkout_Address",
+        "kind": 2,
+        "importPath": "App.views",
+        "description": "App.views",
+        "peekOfCode": "def Checkout_Address(request):\n    user_id = request.session.get('user_id')\n    if not user_id:\n        return redirect('login')\n    user = user_registration.objects.filter(id=user_id).first()\n    if not user:\n        return redirect('login')\n    # Handle POST request — set session data\n    if request.method == \"POST\":\n        product_id = request.POST.get('product_id')",
+        "detail": "App.views",
+        "documentation": {}
+    },
+    {
+        "label": "PaymentPage",
+        "kind": 2,
+        "importPath": "App.views",
+        "description": "App.views",
+        "peekOfCode": "def PaymentPage(request):\n    user_id = request.session.get('user_id')\n    if not user_id:\n        return redirect('login')\n    user = user_registration.objects.filter(id=user_id).first()\n    if not user:\n        return redirect('login')\n    product_id = request.session.get('checkout_product_id')\n    quantity = request.session.get('checkout_quantity', 1)\n    if not product_id:",
+        "detail": "App.views",
+        "documentation": {}
+    },
+    {
+        "label": "AanandDham_add_products",
+        "kind": 2,
+        "importPath": "App.views",
+        "description": "App.views",
+        "peekOfCode": "def AanandDham_add_products(request):\n    categories = AanandDhamCategory.objects.all()\n    if request.method == 'POST':\n        category_id = request.POST.get('category')\n        product_name = request.POST.get('product_name')\n        min_price = request.POST.get('min_price')\n        max_price = request.POST.get('max_price')\n        quantity = request.POST.get('quantity')\n        short_desc = request.POST.get('short_description')\n        long_desc = request.POST.get('long_description')",
+        "detail": "App.views",
+        "documentation": {}
+    },
+    {
+        "label": "AanandDham_products_list",
+        "kind": 2,
+        "importPath": "App.views",
+        "description": "App.views",
+        "peekOfCode": "def AanandDham_products_list(request):\n    # All products\n    added_products = AanandDhamProduct.objects.all().order_by('-created_at')\n    # Total product count\n    total_product_count = added_products.count()\n    # Category-wise product count\n    category_counts = AanandDhamCategory.objects.annotate(product_count=Count('products'))\n    context = {\n        'added_products': added_products,\n        'total_product_count': total_product_count,",
+        "detail": "App.views",
+        "documentation": {}
+    },
+    {
+        "label": "AanandDham_dashboard",
+        "kind": 2,
+        "importPath": "App.views",
+        "description": "App.views",
+        "peekOfCode": "def AanandDham_dashboard(request):\n    added_products = AanandDhamProduct.objects.all().order_by('-created_at')\n    # Total product count\n    total_product_count = added_products.count()\n    # Category-wise product count\n    category_counts = AanandDhamCategory.objects.annotate(product_count=Count('products'))\n    context = {\n        'added_products': added_products,\n        'total_product_count': total_product_count,\n        'category_counts': category_counts,",
+        "detail": "App.views",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "manage",
+        "description": "manage",
+        "peekOfCode": "def main():\n    \"\"\"Run administrative tasks.\"\"\"\n    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'Anand_dham.settings')\n    try:\n        from django.core.management import execute_from_command_line\n    except ImportError as exc:\n        raise ImportError(\n            \"Couldn't import Django. Are you sure it's installed and \"\n            \"available on your PYTHONPATH environment variable? Did you \"\n            \"forget to activate a virtual environment?\"",
+        "detail": "manage",
+        "documentation": {}
+    }
+]

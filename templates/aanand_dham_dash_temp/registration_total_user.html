@@ -1,0 +1,98 @@
+
+{% extends "aanand_dham_dash_temp/aanand_dham_base.html" %}
+{% block content %}
+{% load static %}
+
+
+<div class="AD_Total_user_detail_container">
+  <h2 class="AD_Total_user_detail_heading">Registered Users Summary</h2>
+  <div class="AD_Total_user_detail_table_wrapper">
+    <table class="AD_Total_user_detail_table">
+      <thead>
+        <tr>
+          <th>Sr No.</th>
+          <th>User Img</th>
+          <th>User Name</th>
+          <th>User Email / Mobile</th>
+          <th>Address</th>
+          <th>Total Carts</th>
+          <th>Total Orders</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in user_data %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>
+           {% if item.user.user_profile_img %}
+        <img src="{{ item.user.user_profile_img.url }}" class="AD_Total_user_detail_img" alt="User Image">
+        {% else %}
+        <div class="AD_Total_user_detail_img AD_Total_user_detail_img_placeholder">N/A</div>
+        {% endif %}
+
+          </td>
+          <td>{{ item.user.full_name }}</td>
+        <td>{{ item.user.user_email }}<br>{{ item.user.user_phone }}</td>
+         <td>
+  {{ item.user.user_city }}, {{ item.user.user_state }}, {{ item.user.user_country }} - {{ item.user.user_pincode }}
+</td>
+          <td>{{ item.cart_count }}</td>
+        <td>
+            <a href="{% url 'AD_register_user_order' item.user.id %}" class="AD_Total_user_detail_order_link">
+                {{ item.order_count }}
+            </a>
+            </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<style>
+    .AD_Total_user_detail_container {
+  padding: 20px;
+}
+
+.AD_Total_user_detail_heading {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.AD_Total_user_detail_table_wrapper {
+  overflow-x: auto;
+}
+
+.AD_Total_user_detail_table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+.AD_Total_user_detail_table th,
+.AD_Total_user_detail_table td {
+  border: 1px solid #000;
+  padding: 10px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.AD_Total_user_detail_img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.AD_Total_user_detail_img_placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ddd;
+  color: #555;
+  font-size: 12px;
+}
+</style>
+
+
+{% endblock %}

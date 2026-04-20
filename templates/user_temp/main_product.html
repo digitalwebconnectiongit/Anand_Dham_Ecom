@@ -1,0 +1,908 @@
+{% extends "user_temp/user_base.html" %}
+{% block content %}
+{% load static %}
+
+
+
+<!-- Fixed Search Bar (Above Slider) ............. -->
+{% comment %} <div class="AD_home_fixed_search_bar">
+  <input type="text" placeholder="Search products..." />
+  <button><img src="{% static 'images/user_base_imgs/search.png' %}" alt="Search" /></button>
+</div> {% endcomment %}
+
+
+<!-- AD Main Products Page Top Hero  Section  ......  -->
+
+<style>
+  .AD_main_product_page_top_Hero_section_container {
+    position: relative;
+    margin: -60px auto;
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .AD_main_product_page_top_Hero_section_video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+  }
+
+  .AD_main_product_page_top_Hero_section_overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 2;
+  }
+
+  .AD_main_product_page_top_Hero_section_content {
+    position: relative;
+    z-index: 3;
+    color: #fff;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .AD_main_product_page_top_Hero_section_heading {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .AD_main_product_page_top_Hero_section_button {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    background-color: #fff;
+    color: #000;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 768px) {
+    .AD_main_product_page_top_Hero_section_heading {
+      font-size: 2rem;
+    }
+
+    .AD_main_product_page_top_Hero_section_button {
+      font-size: 0.9rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .AD_main_product_page_top_Hero_section_heading {
+      font-size: 1.5rem;
+    }
+
+    .AD_main_product_page_top_Hero_section_button {
+      font-size: 0.8rem;
+    }
+  }
+</style>
+
+<div class="AD_main_product_page_top_Hero_section_container">
+  <video class="AD_main_product_page_top_Hero_section_video" autoplay muted loop playsinline>
+    <source src="\static\images\Main_product_page_imgs\hero_video.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+  <div class="AD_main_product_page_top_Hero_section_overlay"></div>
+  <div class="AD_main_product_page_top_Hero_section_content">
+    <h1 class="AD_main_product_page_top_Hero_section_heading">Welcome to Our Product</h1>
+    <button class="AD_main_product_page_top_Hero_section_button">Get Started</button>
+  </div>
+</div>
+
+<br><br><br>
+
+
+<!-- Running Belt Section ..........  -->
+
+<div class="AD_home_top_slide_belt">
+  <span class="slide-text">
+    <img class="AD_home_top_slide_belt_rider" src="{% static 'images/user_index_imgs/running_belt_riderright.png' %}">
+    Welcome to our website! Don't miss our latest updates and offers!
+    <img class="AD_home_top_slide_belt_rider" src="{% static 'images/user_index_imgs/running_belt_riderright.png' %}">
+  </span>
+</div>
+
+
+<!-- AD Main Products page Category Cards Section  .... -->
+
+<style>
+  .AD_main_product_page_category_cards_container {
+    width: 90%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 2rem 0;
+  }
+
+  .AD_main_product_page_category_cards_card {
+    position: relative;
+    height: 100px;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .AD_main_product_page_category_cards_overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+  }
+
+  .AD_main_product_page_category_cards_heading {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 6px;
+    background: rgba(0, 0, 0, 0.3);
+    color: #fff;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bolder;
+  }
+
+  /* Medium screens (tablets) */
+  @media (max-width: 992px) {
+    .AD_main_product_page_category_cards_container {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Optional: tighter font on very small phones */
+  @media (max-width: 480px) {
+    .AD_main_product_page_category_cards_heading {
+      font-size: 1rem;
+    }
+  }
+</style>
+
+<div class="AD_main_product_page_category_cards_container">
+
+  <a style="text-decoration: none;" href="KhakaraProducts">
+    <div class="AD_main_product_page_category_cards_card"
+      style="background-image: url('https://hariomsweets.in/cdn/shop/files/methimasalakhakhra.webp?v=1716290794');">
+      <div class="AD_main_product_page_category_cards_overlay"></div>
+      <div class="AD_main_product_page_category_cards_heading">KHAKHRA </div>
+    </div>
+  </a>
+  <a style="text-decoration: none;" href="PotteryProducts">
+    <div class="AD_main_product_page_category_cards_card"
+      style="background-image: url('https://miro.medium.com/v2/resize:fit:1400/0*se58hVwWoWYAxl-n');">
+      <div class="AD_main_product_page_category_cards_overlay"></div>
+      <div class="AD_main_product_page_category_cards_heading">POTTERY</div>
+    </div>
+  </a>
+  <a style="text-decoration: none;" href="VegetablesProducts">
+    <div class="AD_main_product_page_category_cards_card"
+      style="background-image: url('https://cdn.britannica.com/63/186963-138-AEE87658/vegetables.jpg?w=800&h=450&c=crop');">
+      <div class="AD_main_product_page_category_cards_overlay"></div>
+      <div class="AD_main_product_page_category_cards_heading">VEGETABLES</div>
+    </div>
+  </a>
+  <a style="text-decoration: none;" href="OtherProduct">
+    <div class="AD_main_product_page_category_cards_card"
+      style="background-image: url('https://www.ananddham.co.in/img/product/product4.jpg');">
+      <div class="AD_main_product_page_category_cards_overlay"></div>
+      <div class="AD_main_product_page_category_cards_heading">OTHER</div>
+    </div>
+  </a>
+</div>
+
+
+
+
+<!-- AD Khakhra Product Page Policy Map Section HTML  ....... -->
+<style>
+  .bandeau {
+    background-color: #852c40;
+    text-align: center;
+    font-size: 20px;
+    color: white;
+    text-transform: uppercase;
+    padding: 18px;
+    font-family: "Open Sans", sans-serif;
+    font-weight: bold;
+  }
+
+  .bandeau .banner-body {
+    position: relative;
+    animation-name: fadeUp;
+    animation-duration: 10s;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .bandeau img {
+    position: relative;
+    margin-right: 10px;
+    width: 30px;
+    animation-duration: 10s;
+    animation-name: truck;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+  }
+
+  .bandeau p {
+    margin: 0;
+  }
+
+  .bandeau .bandeau-new {
+    position: relative;
+    margin: 0 10px;
+    color: #ffffff;
+    animation-duration: 10s;
+    animation-name: spanNew;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+  }
+
+  .bandeau .bandeau-text {
+    position: relative;
+    margin: 0 10px;
+    animation-duration: 10s;
+    animation-name: spanText;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+  }
+
+  @keyframes truck {
+    0% {
+      left: -40px;
+      opacity: 0;
+    }
+
+    6%,
+    100% {
+      left: 0;
+      opacity: 1;
+    }
+  }
+
+  @keyframes spanNew {
+
+    0%,
+    5% {
+      left: -30px;
+      opacity: 0;
+    }
+
+    15% {
+      left: 0;
+      opacity: 1;
+    }
+  }
+
+  @keyframes spanText {
+
+    0%,
+    10% {
+      top: -20px;
+      opacity: 0;
+    }
+
+    20% {
+      top: 0;
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeUp {
+    0% {
+      opacity: 0;
+    }
+
+    10%,
+    90% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+    }
+  }
+</style>
+<aside class="bandeau">
+  <p class="banner-body">
+    <img style="width: 50px;" src="https://cdn-icons-png.flaticon.com/256/4212/4212257.png">
+    <span class="bandeau-new">New!</span>
+    <span class="bandeau-text">Delivery fees offered during your first order</span>
+  </p>
+</aside>
+
+
+
+<!-- AD Main Product Page Best Seller products Cards ..... -->
+
+<style>
+  .AD_MainProducts_best_seller_cards_container {
+    width: 90%;
+    margin: 0 auto;
+    padding: 20px 0;
+  }
+
+  .AD_MainProducts_best_seller_cards_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 20px;
+  }
+
+  .AD_MainProducts_best_seller_cards_card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    text-align: center;
+    display: none;
+  }
+
+  .AD_MainProducts_best_seller_cards_card.Best_active {
+    display: block;
+  }
+
+  .AD_MainProducts_best_seller_cards_card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+
+  .AD_MainProducts_best_seller_cards_name {
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 20px;
+  }
+
+  .AD_MainProducts_best_seller_cards_price_row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    align-items: center;
+    font-size: 16px;
+  }
+
+  .AD_MainProducts_best_seller_cards_price_old {
+    text-decoration: line-through;
+    color: rgb(109, 109, 109);
+  }
+
+  .AD_MainProducts_best_seller_cards_price_new {
+    color: rgb(189, 3, 3);
+    font-weight: bold;
+  }
+
+  .AD_MainProducts_best_seller_cards_controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+    gap: 10px;
+  }
+
+  .AD_MainProducts_best_seller_cards_controls button {
+    background: rgb(238, 237, 238);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .AD_MainProducts_best_seller_cards_controls img {
+    width: 25px;
+  }
+
+  @media (max-width: 768px) {
+    .AD_MainProducts_best_seller_cards_grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .AD_MainProducts_best_seller_cards_grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+
+<div class="AD_MainProducts_best_seller_cards_container">
+  
+<div class="AD_MainProducts_best_seller_section">
+  <h2 style="border-left: 6px solid #80002a; padding-left: 10px;">Best Seller Vegetables</h2>
+
+  <div id="Best_Cards_Grid" class="AD_MainProducts_best_seller_cards_grid">
+    {% for product in vegetable_products %}
+      <a href="{% url 'ProductDetail' product.slug %}" style="text-decoration: none; color: inherit;">
+        <div class="AD_MainProducts_best_seller_cards_card">
+          <img src="{{ product.product_image_2.url }}" alt="{{ product.product_name }}">
+          <div class="AD_MainProducts_best_seller_cards_name">{{ product.product_name|truncatechars:16 }}</div>
+          <div class="AD_MainProducts_best_seller_cards_price_row">
+            <span class="AD_MainProducts_best_seller_cards_price_old">Rs. {{ product.product_max_price }}</span>
+            <span class="AD_MainProducts_best_seller_cards_price_new">Rs. {{ product.product_min_price }}</span>
+          </div>
+        </div>
+      </a>
+    {% empty %}
+      <p>No vegetable products available.</p>
+    {% endfor %}
+  </div>
+</div>
+
+
+  <div class="AD_MainProducts_best_seller_cards_controls">
+    <button onclick="Best_showPrevious()">
+      <img src="/static/images/Main_product_page_imgs/gallary_left.png" alt="Previous">
+    </button>
+    <button onclick="Best_showNext()">
+      <img src="/static/images/Main_product_page_imgs/gallary_right.png" alt="Next">
+    </button>
+  </div>
+</div>
+
+<script>
+  let Best_currentPage = 0;
+
+  function Best_getCardsPerPage() {
+    const width = window.innerWidth;
+    if (width <= 480) return 4;
+    if (width <= 768) return 4;
+    return 8;
+  }
+
+  function Best_renderVisibleCards() {
+    const Best_cards = document.querySelectorAll('.AD_MainProducts_best_seller_cards_card');
+    const Best_perPage = Best_getCardsPerPage();
+    const Best_start = Best_currentPage * Best_perPage;
+    const Best_end = Best_start + Best_perPage;
+
+    Best_cards.forEach((card, index) => {
+      card.classList.toggle('Best_active', index >= Best_start && index < Best_end);
+    });
+  }
+
+  function Best_showNext() {
+    const Best_cards = document.querySelectorAll('.AD_MainProducts_best_seller_cards_card');
+    const Best_perPage = Best_getCardsPerPage();
+    if ((Best_currentPage + 1) * Best_perPage < Best_cards.length) {
+      Best_currentPage++;
+      Best_renderVisibleCards();
+    }
+  }
+
+  function Best_showPrevious() {
+    if (Best_currentPage > 0) {
+      Best_currentPage--;
+      Best_renderVisibleCards();
+    }
+  }
+
+  window.addEventListener('resize', Best_renderVisibleCards);
+  window.addEventListener('DOMContentLoaded', Best_renderVisibleCards);
+</script>
+
+
+
+<!-- AD Gallary Images Slider HTML ...............   -->
+
+<div class="AD_KhakhraPage_Image_slider_wrapper">
+  <h2 style="border-left: 6px solid #80002a; padding-left: 10px;"> Aanand Dham Gallery  </h2>
+  <br>
+  <div class="AD_KhakhraPage_Image_slider_container" id="imageSlider">
+    {% for img in all_imagse %}
+    <div class="AD_KhakhraPage_Image_slider_item" onclick="openModal({{ forloop.counter0 }})">
+      <img src="{{ img.image.url }}" alt="{{ img.img_name }}">
+    </div>
+    {% endfor %}
+  </div>
+ <br><br>
+  <div class="AD_KhakhraPage_Image_slider_controls">
+    <button onclick="scrollSlider(-1)">
+      <img src="{% static 'images/user_index_imgs/gallary_left.png' %}">
+    </button>
+    <button onclick="scrollSlider(1)">
+      <img src="{% static 'images/user_index_imgs/gallary_right.png' %}">
+    </button>
+  </div>
+</div>
+
+<div id="AD_KhakhraPage_Image_slider_modal" class="AD_KhakhraPage_Image_slider_modal">
+  <span class="close" onclick="closeModal()">&times;</span>
+  <div class="modal-content">
+    <img id="modalImage" src="" alt="Popup Image">
+    <div class="modal-caption">
+      <h4 id="modalTitle">Title</h4>
+      <p id="modalDescription">Description</p>
+    </div>
+   
+    <div class="modal-nav">
+      <button onclick="prevModalImage()">❮ Prev</button>
+      <button onclick="nextModalImage()">Next ❯</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const imageItems = document.querySelectorAll('.AD_KhakhraPage_Image_slider_item img');
+  const names = [{% for img in aanand_dham_images %}"{{ img.img_name|escapejs }}", {% endfor %}];
+  const descriptions = [{% for img in aanand_dham_images %}"{{ img.img_description|escapejs }}", {% endfor %}];
+  let currentModalIndex = 0;
+
+  function scrollSlider(direction) {
+    const slider = document.getElementById("imageSlider");
+    const scrollAmount = slider.offsetWidth / 2;
+    slider.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+  }
+
+  function openModal(index) {
+    currentModalIndex = index;
+    const modal = document.getElementById('AD_KhakhraPage_Image_slider_modal');
+    const modalImage = document.getElementById('modalImage');
+    const title = document.getElementById('modalTitle');
+    const desc = document.getElementById('modalDescription');
+
+    modalImage.src = imageItems[index].src;
+    title.textContent = names[index];
+    desc.textContent = descriptions[index];
+    modal.style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('AD_KhakhraPage_Image_slider_modal').style.display = 'none';
+  }
+
+  function nextModalImage() {
+    if (currentModalIndex < imageItems.length - 1) {
+      openModal(++currentModalIndex);
+    }
+  }
+
+  function prevModalImage() {
+    if (currentModalIndex > 0) {
+      openModal(--currentModalIndex);
+    }
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (document.getElementById('AD_KhakhraPage_Image_slider_modal').style.display === 'flex') {
+      if (e.key === 'ArrowLeft') prevModalImage();
+      if (e.key === 'ArrowRight') nextModalImage();
+      if (e.key === 'Escape') closeModal();
+    }
+  });
+</script>
+
+
+
+<!-- AD Main Product Page , ALl products Cards .....   -->
+
+<style>
+  .AD_MainProducts_allProducts_cards_container {
+    width: 90%;
+    margin: 0 auto;
+    padding: 20px 0;
+  }
+
+  .AD_MainProducts_allProducts_cards_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 7px;
+  }
+
+  .AD_MainProducts_allProducts_cards_card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    text-align: center;
+    display: none;
+    /* hidden by default */
+  }
+
+  .AD_MainProducts_allProducts_cards_card.active {
+    display: block;
+  }
+
+  .AD_MainProducts_allProducts_cards_card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+
+  .AD_MainProducts_allProducts_cards_name {
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 20px;
+  }
+
+  .AD_MainProducts_allProducts_cards_price_row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    align-items: center;
+    font-size: 16px;
+  }
+
+  .AD_MainProducts_allProducts_cards_price_old {
+    text-decoration: line-through;
+    color: rgb(109, 109, 109);
+  }
+
+  .AD_MainProducts_allProducts_cards_price_new {
+    color: rgb(189, 3, 3);
+    font-weight: bold;
+  }
+
+  .AD_MainProducts_allProducts_cards_controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+    gap: 10px;
+  }
+
+  .AD_MainProducts_allProducts_cards_controls button {
+    background: rgb(238, 237, 238);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .AD_MainProducts_allProducts_cards_price_row_cart_buy_btn{
+    margin: 10px auto;
+  }
+  .AD_MainProducts_allProducts_cards_price_row_cart_btn{
+    padding: 3px 23px;
+    background-color: white;
+    border: 1px solid;
+    color: black;
+    font-weight: 600;
+  }
+   .AD_MainProducts_allProducts_cards_price_row_buy_btn{
+    padding: 4px 24px;
+    background-color: #852c40;
+    border: 1px solid;
+    color: white;
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .AD_MainProducts_allProducts_cards_grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .AD_MainProducts_allProducts_cards_grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+
+<div class="AD_MainProducts_allProducts_cards_container">
+  <div id="AD_MainProducts_allProducts_cards_grid" class="AD_MainProducts_allProducts_cards_grid">
+    
+    {% for product in all_Mainproducts %}
+    
+  <div class="AD_MainProducts_allProducts_cards_card">
+     <a href="{% url 'ProductDetail' product.slug %}" style="text-decoration: none; color: inherit;">
+    <img src="{{ product.product_image_1.url }}" alt="{{ product.product_name }}">
+    
+    <div class="AD_MainProducts_allProducts_cards_name">
+      {{ product.product_name|truncatechars:14 }}
+    </div>
+    
+    <div class="AD_MainProducts_allProducts_cards_price_row">
+      <span class="AD_MainProducts_allProducts_cards_price_old">
+        Rs. {{ product.product_max_price }}
+      </span>
+      <span class="AD_MainProducts_allProducts_cards_price_new">
+        Rs. {{ product.product_min_price }}
+      </span>
+    </div>
+  </a>
+    <div class="AD_MainProducts_allProducts_cards_price_row_cart_buy_btn">
+  {% if product.id in user_cart_product_ids %}
+    <button class="AD_MainProducts_allProducts_cards_price_row_cart_btn remove-from-cart-btn"
+            data-product-id="{{ product.id }}">
+      REMOVE CART
+    </button>
+  {% else %}
+    <button class="AD_MainProducts_allProducts_cards_price_row_cart_btn add-to-cart-btn"
+            data-product-id="{{ product.id }}">
+      CART
+    </button>
+  {% endif %}
+  <button class="AD_MainProducts_allProducts_cards_price_row_buy_btn">BUY</button>
+</div>
+
+  </div>
+    {% endfor %}
+  </div>
+  <div class="AD_MainProducts_allProducts_cards_controls">
+    <button onclick="showPrevious()"><img style="width: 25px;" src="\static\images\Main_product_page_imgs\gallary_left.png"></button>
+    <button onclick="showNext()"><img style="width: 25px;" src='\static\images\Main_product_page_imgs\gallary_right.png'></button>
+  </div>
+</div>
+
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const csrfToken = '{{ csrf_token }}';
+
+    function handleAddToCart(button) {
+      const productId = button.dataset.productId;
+      fetch("{% url 'add_to_cart' %}", {
+        method: "POST",
+        headers: {
+          "X-CSRFToken": csrfToken,
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: `product_id=${productId}`
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.status === 'added') {
+          button.textContent = "REMOVE CART";
+          button.classList.remove("add-to-cart-btn");
+          button.classList.add("remove-from-cart-btn");
+        } else if (data.status === 'not_logged_in') {
+          alert("Please log in first.");
+        }
+      });
+    }
+
+    function handleRemoveFromCart(button) {
+      const productId = button.dataset.productId;
+      fetch("{% url 'remove_from_cart' %}", {
+        method: "POST",
+        headers: {
+          "X-CSRFToken": csrfToken,
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: `product_id=${productId}`
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.status === 'removed') {
+          button.textContent = "CART";
+          button.classList.remove("remove-from-cart-btn");
+          button.classList.add("add-to-cart-btn");
+        }
+      });
+    }
+
+    document.body.addEventListener('click', function (e) {
+      if (e.target.classList.contains('add-to-cart-btn')) {
+        handleAddToCart(e.target);
+      } else if (e.target.classList.contains('remove-from-cart-btn')) {
+        handleRemoveFromCart(e.target);
+      }
+    });
+  });
+</script>
+
+<script>
+  let currentPageall = 0;
+
+  function getCardsPerPageAll() {
+    const width = window.innerWidth;
+    if (width <= 480) return 5;
+    if (width <= 768) return 5;
+    return 10;
+  }
+
+  function renderVisibleCards() {
+    const cards = document.querySelectorAll('.AD_MainProducts_allProducts_cards_card');
+    const perPage = getCardsPerPageAll();
+    const start = currentPageall * perPage;
+    const end = start + perPage;
+
+    cards.forEach((card, index) => {
+      card.classList.toggle('active', index >= start && index < end);
+    });
+  }
+
+  function showNext() {
+    const cards = document.querySelectorAll('.AD_MainProducts_allProducts_cards_card');
+    const perPage = getCardsPerPageAll();
+    if ((currentPageall + 1) * perPage < cards.length) {
+      currentPageall++;
+      renderVisibleCards();
+    }
+  }
+
+  function showPrevious() {
+    if (currentPageall > 0) {
+      currentPageall--;
+      renderVisibleCards();
+    }
+  }
+
+  window.addEventListener('resize', renderVisibleCards);
+  window.addEventListener('DOMContentLoaded', renderVisibleCards);
+</script>
+
+
+
+
+  <!-- AD Khakhra Product Page Policy Map Section HTML ....... -->
+
+  <div class="AD_Policy_section_container">
+    <div class="AD_Policy_section_item">
+      <div class="AD_Policy_section_icon">
+        <img src="https://img.icons8.com/ios-filled/50/000000/delivery.png" alt="Delivery Icon" />
+      </div>
+      <div class="AD_Policy_section_text">
+        <h4>Free Delivery</h4>
+        <p>To Your Door</p>
+      </div>
+    </div>
+
+    <div class="AD_Policy_section_item">
+      <div class="AD_Policy_section_icon">
+        <img src="https://img.icons8.com/ios-filled/50/000000/clock.png" alt="24/7 Support Icon" />
+      </div>
+      <div class="AD_Policy_section_text">
+        <h4>Available for You</h4>
+        <p>
+          <a href="#">Online Support</a> 24/7
+        </p>
+      </div>
+    </div>
+
+    <div class="AD_Policy_section_item">
+      <div class="AD_Policy_section_icon">
+        <img src="https://img.icons8.com/ios-filled/50/000000/pickup.png" alt="Pickup Icon" />
+      </div>
+      <div class="AD_Policy_section_text">
+        <h4>Local Pickup</h4>
+        <p>
+          Check Out <a href="#">Locations</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+
+   <!-- AD Pottery page Show 5 Products Section ...... -->
+
+  <div class="AD_Pottery_page_Shows_section_wrapper">
+ <br>
+    <div class="AD_Pottery_page_Shows_section_container">
+      <div class="AD_Pottery_page_Shows_section_left">
+      {% for video in all_videos %}
+          <video style="width: 100%; height: 349px; margin-top: -31px;" controls>
+            <source style="width: 100%; height: 349px; margin-top: -31px;" src="{{video.video_file.url}}" type="video/mp4">
+            <source src="movie.ogg" type="video/ogg">
+             Your browser does not support the video tag.
+          </video>
+       {% endfor %}
+      </div>
+      <div class="AD_Pottery_page_Shows_section_right">
+        {% for product in all_imagse|slice:'1:5' %}
+          <img src="{{ product.image.url }}" alt="{{ product.product_name }}" />
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

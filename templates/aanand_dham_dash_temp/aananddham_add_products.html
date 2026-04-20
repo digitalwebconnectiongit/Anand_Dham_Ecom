@@ -1,0 +1,114 @@
+{% extends "aanand_dham_dash_temp/aanand_dham_base.html" %}
+{% block content %}
+{% load static %}
+
+
+<style>
+  .message {
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+.message.success {
+  background-color: #d4edda;
+  color: #155724;
+}
+</style>
+
+
+
+<h2 style="text-align: center;">Add New Products </h2>
+
+{% if messages %}
+  <div class="AD_addproduct_page_messages">
+    {% for message in messages %}
+      <div class="message {{ message.tags }}">{{ message }} <a href='/AanandDham_products_list'>See All Products </a></div>
+    {% endfor %}
+  </div>
+{% endif %}
+<form method="POST" enctype="multipart/form-data">
+  
+
+  {% csrf_token %}
+
+  <div class="AD_addproduct_page_container">
+
+    <!-- Category Dropdown -->
+    <div class="AD_addproduct_page_group">
+      <label for="ADCategory">Product Category <span style="color: red;">*</span></label>
+      <select id="ADCategory" name="category" class="AD_addproduct_page_select" required>
+        <option value="">Select Category</option>
+        {% for cat in categories %}
+          <option value="{{ cat.id }}">{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <!-- Product Name -->
+    <div class="AD_addproduct_page_group">
+      <label for="ADName">Product Name <span style="color: red;">*</span></label>
+      <input type="text" id="ADName" name="product_name" class="AD_addproduct_page_input" required />
+    </div>
+
+    <!-- Price -->
+    <div class="AD_addproduct_page_group AD_addproduct_page_flex">
+      <div class="AD_addproduct_page_half">
+        <label for="ADMinPrice">Product Min Price <span style="color: red;">*</span></label>
+        <input type="number" id="ADMinPrice" name="min_price" class="AD_addproduct_page_input"  required />
+      </div>
+      <div class="AD_addproduct_page_half">
+        <label for="ADMaxPrice">Product Max Price <span style="color: red;">*</span></label>
+        <input type="number" id="ADMaxPrice" name="max_price" class="AD_addproduct_page_input" required />
+      </div>
+    </div>
+
+    <!-- Quantity -->
+    <div class="AD_addproduct_page_group">
+      <label for="ADQuantity">Product Quantity <span style="color: red;">*</span> </label>
+      <input type="number" id="ADQuantity" name="quantity" class="AD_addproduct_page_input" required/>
+    </div>
+
+    <!-- Product Images -->
+    <div class="AD_addproduct_page_group">
+      <label>Add Product Images <span style="color: red;">* ( Two Images Required )</span></label>
+      <div class="AD_addproduct_page_upload_container">
+        <input type="file" name="image1" accept="image/*" class="AD_addproduct_page_upload_box" required />
+        <input type="file" name="image2" accept="image/*" class="AD_addproduct_page_upload_box"  required />
+        <input type="file" name="image3" accept="image/*" class="AD_addproduct_page_upload_box" />
+        <input type="file" name="image4" accept="image/*" class="AD_addproduct_page_upload_box" />
+        <input type="file" name="image5" accept="image/*" class="AD_addproduct_page_upload_box" />
+      </div>
+    </div>
+
+    <!-- Short Description -->
+    <div class="AD_addproduct_page_group">
+      <label for="ADShortDesc">Product Short Description <span style="font-size: 0.8rem;">(100 - 200 Char)</span></label>
+      <input type="text" id="ADShortDesc" name="short_description" class="AD_addproduct_page_input" />
+    </div>
+
+    <!-- Long Description -->
+    <div class="AD_addproduct_page_group">
+      <label for="ADLongDesc">Product Long Description</label>
+      <textarea id="ADLongDesc" name="long_description" rows="4" class="AD_addproduct_page_textarea"></textarea>
+    </div>
+
+    <!-- Certificate Images -->
+    <div class="AD_addproduct_page_group">
+      <label>Certificate Images</label>
+      <div class="AD_addproduct_page_certificate_container">
+        <input type="file" name="cert_image1" accept="image/*" class="AD_addproduct_page_certificate_box" />
+        <input type="file" name="cert_image2" accept="image/*" class="AD_addproduct_page_certificate_box" />
+        <input type="file" name="cert_image3" accept="image/*" class="AD_addproduct_page_certificate_box" />
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="AD_addproduct_page_button_container">
+      <button type="submit" class="AD_addproduct_page_button">ADD PRODUCT</button>
+    </div>
+    
+  </div>
+</form>
+
+{% endblock %}

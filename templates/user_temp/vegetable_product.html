@@ -1,0 +1,453 @@
+{% extends "user_temp/user_base.html" %}
+{% block content %}
+{% load static %}
+
+
+<!-- Fixed Search Bar (Above Slider) ............. -->
+{% comment %} <div class="AD_home_fixed_search_bar">
+  <input type="text" placeholder="Search products..." />
+  <button><img src="{% static 'images/user_base_imgs/search.png' %}" alt="Search" /></button>
+</div> {% endcomment %}
+
+
+<!-- AD Vegetable Page Top slider HTML CSS ............  -->
+
+<div class="AD_Vegetable_page_top_slider_wrapper">
+  <div class="AD_Vegetable_page_top_slider_container">
+    <div class="AD_Vegetable_page_top_slider_track" id="AD_Vegetable_page_top_slider_track">
+      <div class="AD_khakhra_page_top_slider_slide">
+        <img src="\static\images\Khakhra_page_imgs\slider1.jpg" alt="Slide 1" />
+      </div>
+      <div class="AD_Vegetable_page_top_slider_slide">
+        <img src="\static\images\Khakhra_page_imgs\slider2.jpg" alt="Slide 2" />
+      </div>
+      <div class="AD_Vegetable_page_top_slider_slide">
+        <img src="\static\images\Khakhra_page_imgs\slider3.jpg" alt="Slide 3" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const track = document.getElementById('AD_Vegetable_page_top_slider_track');
+  const totalSlides = 3;
+
+  setInterval(() => {
+    currentSlide = (currentSlide + 1) % totalSlides;
+    track.style.transform = `translateX(-${currentSlide * 100}%)`;
+  }, 2000);
+</script>
+
+
+
+<!-- AD All Best Seller Vegetables Products Section -->
+<section class="AD_Vegetables_page_best_products_section">
+  <div class="AD_Vegetables_page_best_products_section-header">
+    <h2 style="border-left: 6px solid #80002a; padding-left: 10px;"> Best Products </h2>
+    <a href="#" style="text-decoration: none;">Show More</a>
+  </div>
+
+  <div class="AD_Vegetables_page_best_products_section-cards">
+    {% for product in vegetable_products %}
+      {% if product.slug %}
+      <div class="AD_Vegetables_page_best_products_section-card">
+        <a href="{% url 'ProductDetail' product.slug %}" style="text-decoration: none; color: inherit;">
+          <img src="{{ product.product_image_1.url }}" alt="{{ product.product_name }}" />
+          <div class="AD_Vegetables_page_best_products_section-card-title">
+            {{ product.product_name|truncatechars:20 }}
+          </div>
+          <div class="AD_Vegetables_page_best_products_section-price">
+            <span class="old-price">Rs. {{ product.product_max_price }}</span> {{ product.product_min_price }}
+          </div>
+        </a>
+        <div class="AD_Vegetables_page_best_products_section_btn">
+          {% if product.id in user_cart_product_ids %}
+            <button class="AD_Khakara_page_best_products_section_cart_btn remove-from-cart-btn"
+                    data-product-id="{{ product.id }}">
+              REMOVE CART
+            </button>
+          {% else %}
+            <button class="AD_Khakara_page_best_products_section_cart_btn add-to-cart-btn"
+                    data-product-id="{{ product.id }}">
+              CART
+            </button>
+          {% endif %}
+          <button class="AD_Vegetables_page_best_products_section_buy_btn">BUY</button>
+        </div>
+      </div>
+      {% endif %}
+    {% empty %}
+      <p>No Vegetables products available.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- AD All Vegetables Products Section -->
+<section class="AD_Vegetables_page_All_products_section">
+  <div class="AD_Vegetables_page_All_products_section-header">
+    <h2 style="border-left: 6px solid #80002a; padding-left: 10px;"> Vegetables </h2>
+  </div>
+
+  <div id="Vegetables-products-wrapper" class="AD_Vegetables_page_All_products_section-cards">
+    {% for product in all_vegetable_productd %}
+      {% if product.slug %}
+      <div class="AD_Vegetables_page_All_products_section-card">
+        <a href="{% url 'ProductDetail' slug=product.slug %}" style="text-decoration: none; color: inherit;">
+          <img src="{{ product.product_image_1.url }}" alt="{{ product.product_name }}" />
+          <div class="AD_Vegetables_page_All_products_section-card-title">
+            {{ product.product_name|truncatechars:18 }} 
+          </div>
+          <div class="AD_Vegetables_page_All_products_section-price">
+            <span class="old-price">Rs. {{ product.product_max_price }}</span> {{ product.product_min_price }} / KG
+          </div>
+        </a>
+        <div class="AD_Vegetables_page_All_products_section_btn">
+          {% if product.id in user_cart_product_ids %}
+            <button class="AD_Khakara_page_best_products_section_cart_btn remove-from-cart-btn"
+                    data-product-id="{{ product.id }}">
+              REMOVE CART
+            </button>
+          {% else %}
+            <button class="AD_Khakara_page_best_products_section_cart_btn add-to-cart-btn"
+                    data-product-id="{{ product.id }}">
+              CART
+            </button>
+          {% endif %}
+          <button class="AD_Vegetables_page_All_products_section_buy_btn">BUY</button>
+        </div>
+      </div>
+      {% endif %}
+    {% empty %}
+      <p>No Vegetables products available.</p>
+    {% endfor %}
+  </div>
+</section>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const csrfToken = '{{ csrf_token }}';
+
+    function handleAddToCart(button) {
+      const productId = button.dataset.productId;
+      fetch("{% url 'add_to_cart' %}", {
+        method: "POST",
+        headers: {
+          "X-CSRFToken": csrfToken,
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: `product_id=${productId}`
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.status === 'added') {
+          button.textContent = "REMOVE CART";
+          button.classList.remove("add-to-cart-btn");
+          button.classList.add("remove-from-cart-btn");
+        } else if (data.status === 'not_logged_in') {
+          alert("Please log in first.");
+        }
+      });
+    }
+
+    function handleRemoveFromCart(button) {
+      const productId = button.dataset.productId;
+      fetch("{% url 'remove_from_cart' %}", {
+        method: "POST",
+        headers: {
+          "X-CSRFToken": csrfToken,
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: `product_id=${productId}`
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.status === 'removed') {
+          button.textContent = "CART";
+          button.classList.remove("remove-from-cart-btn");
+          button.classList.add("add-to-cart-btn");
+        }
+      });
+    }
+
+    document.body.addEventListener('click', function (e) {
+      if (e.target.classList.contains('add-to-cart-btn')) {
+        handleAddToCart(e.target);
+      } else if (e.target.classList.contains('remove-from-cart-btn')) {
+        handleRemoveFromCart(e.target);
+      }
+    });
+  });
+</script>
+
+
+  <br>
+  <div class="pagination-controls" style="text-align: center; margin-top: -20px;margin-bottom: 40px;">
+    <button id="prevBtn">
+      <img style="width:18px;height: 15px;" src="{% static 'images/Khakhra_page_imgs/paginationleft.png' %}" />
+    </button>
+    <span id="pageIndicator">Page 1</span>
+    <button id="nextBtn">
+      <img style="width:18px;height: 15px;" src="{% static 'images/Khakhra_page_imgs/paginationright.png' %}" />
+    </button>
+  </div>
+</section>
+
+
+<!-- JavaScript Pagination for the all Vegetables Products -->
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const cards = document.querySelectorAll(".AD_Vegetables_page_All_products_section-card");
+    const cardsPerPage = 10;
+    let currentPage = 1;
+    const totalPages = Math.ceil(cards.length / cardsPerPage);
+
+    function updateButtons() {
+      document.getElementById("prevBtn").disabled = currentPage === 1;
+      document.getElementById("nextBtn").disabled = currentPage === totalPages;
+    }
+
+    function showPage(page) {
+      cards.forEach((card, index) => {
+        card.style.display = (index >= (page - 1) * cardsPerPage && index < page * cardsPerPage) ? "block" : "none";
+      });
+      document.getElementById("pageIndicator").textContent = `Page ${page}`;
+      updateButtons();
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (currentPage > 1) {
+        currentPage--;
+        showPage(currentPage);
+      }
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (currentPage < totalPages) {
+        currentPage++;
+        showPage(currentPage);
+      }
+    });
+
+    showPage(currentPage);
+  });
+</script>
+<style>
+  .pagination-controls button {
+    padding: 8px 16px;
+    margin: 0 5px;
+    border: none;
+    background-color: #80002a;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+
+  .pagination-controls button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
+
+  #pageIndicator {
+    font-weight: 500;
+    margin: 0 10px;
+  }
+</style>
+
+
+
+<!-- AD Khakhra Product Page Policy Map Section HTML  ....... -->
+
+<div class="AD_Policy_section_container">
+
+  <!-- Item 1 -->
+  <div class="AD_Policy_section_item">
+    <div class="AD_Policy_section_icon">
+      <img src="https://img.icons8.com/ios-filled/50/000000/delivery.png" alt="Delivery Icon" />
+    </div>
+    <div class="AD_Policy_section_text">
+      <h4>Free Delivery</h4>
+      <p>To Your Door</p>
+    </div>
+  </div>
+
+  <!-- Item 2 -->
+  <div class="AD_Policy_section_item">
+    <div class="AD_Policy_section_icon">
+      <img src="https://img.icons8.com/ios-filled/50/000000/clock.png" alt="24/7 Support Icon" />
+    </div>
+    <div class="AD_Policy_section_text">
+      <h4>Available for You</h4>
+      <p><a href="#">Online Support</a> 24/7</p>
+    </div>
+  </div>
+
+  <!-- Item 3 -->
+  <div class="AD_Policy_section_item">
+    <div class="AD_Policy_section_icon">
+      <img src="https://img.icons8.com/ios-filled/50/000000/pickup.png" alt="Pickup Icon" />
+    </div>
+    <div class="AD_Policy_section_text">
+      <h4>Local Pickup</h4>
+      <p>Check Out <a href="#">Locations</a></p>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Ad Vegetable Page Below Video Section HTM ......... -->
+<br>
+<div class="AD_home_video_gallery_container">
+  <h2 style="border-left: 6px solid #80002a; padding-left: 10px;"> Organic Vegetables </h2><br>
+  <div class="AD_home_video_gallery_row">
+    <div class="AD_home_video_gallery_video">
+      <video src="video1.mp4" controls></video>
+    </div>
+    <div class="AD_home_video_gallery_video">
+      <video src="video2.mp4" controls></video>
+    </div>
+    <div class="AD_home_video_gallery_video">
+      <video src="video3.mp4" controls></video>
+    </div>
+    <div class="AD_home_video_gallery_video">
+      <video src="video4.mp4" controls></video>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- AD Khakara Page Below Others Products (20)   -->
+
+<br><br>
+<div class="AD_khakara_page_other_product_wrapper">
+  <h2 style="border-left: 6px solid #80002a; padding-left: 10px;"> Other Products </h2><br>
+  <div id="AD_khakara_page_other_product_slider" class="AD_khakara_page_other_product_grid">
+    {% for product in all_products %}
+    <a href="{% url 'ProductDetail' product.slug %}" style="text-decoration: none; color: inherit;">
+      <div class="AD_khakara_page_other_product_card">
+        <div class="AD_khakara_page_other_product_img_wrapper">
+          <img src="{{ product.product_image_1.url }}" alt="{{ product.product_name }}">
+        </div>
+        <div class="AD_khakara_page_other_product_name">{{ product.product_name|truncatechars:22 }}</div>
+        {% if product.typeofproduct == 'best_seller' %}
+        <div class="AD_khakara_page_other_product_badge">Best Seller</div>
+        {% endif %}
+      </div>
+    </a>
+
+    {% endfor %}
+  </div>
+
+  <!-- Navigation Buttons -->
+  <div class="AD_khakara_page_other_product_nav">
+    <button id="AD_khakara_page_other_product_prev"><img style="width: 25px;"
+        src="{% static 'images/user_index_imgs/gallary_left.png' %}"></button>
+    <button id="AD_khakara_page_other_product_next"> <img style="width: 25px;"
+        src="{% static 'images/user_index_imgs/gallary_right.png' %}"></button>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const allCards = Array.from(document.querySelectorAll('.AD_khakara_page_other_product_card'));
+    let currentPage = 0;
+    let cardsPerPage = 10;
+
+    function updateCardsPerPage() {
+      if (window.innerWidth <= 640) {
+        cardsPerPage = 4; // 3 per row × 2 rows
+      } else {
+        cardsPerPage = 10; // 5 per row × 2 rows
+      }
+    }
+
+    function showCards() {
+      updateCardsPerPage();
+      allCards.forEach((card, index) => {
+        card.style.display = (index >= currentPage * cardsPerPage && index < (currentPage + 1) * cardsPerPage) ? 'block' : 'none';
+      });
+    }
+
+    document.getElementById('AD_khakara_page_other_product_next').addEventListener('click', () => {
+      if ((currentPage + 1) * cardsPerPage < allCards.length) {
+        currentPage++;
+        showCards();
+      }
+    });
+
+    document.getElementById('AD_khakara_page_other_product_prev').addEventListener('click', () => {
+      if (currentPage > 0) {
+        currentPage--;
+        showCards();
+      }
+    });
+
+    window.addEventListener('resize', showCards);
+    showCards();
+  });
+</script>
+
+
+
+<!-- Cart Popup .......................  -->
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+  .login-popup {
+    display: none;
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    color: #000;
+    padding: 25px 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #313131;
+    z-index: 9999;
+    font-size: 18px;
+    text-align: center;
+  }
+</style>
+
+<div class="login-popup" id="loginPopup">
+  Please login to add to cart.<br><br>
+  <a href='/user_login' sty>Login</a>
+</div>
+
+<script>
+  $(document).ready(function () {
+    $('.add-to-cart-btn').click(function () {
+      var btn = $(this);
+      var productId = btn.data('product-id');
+
+      $.ajax({
+        url: "{% url 'add_to_cart' %}",
+        type: "POST",
+        data: {
+          'product_id': productId,
+          'csrfmiddlewaretoken': '{{ csrf_token }}'
+        },
+        success: function (response) {
+          if (response.status === 'not_logged_in') {
+            $('#loginPopup').fadeIn().delay(2000).fadeOut();
+          } else if (response.status === 'added') {
+            btn.text('ADDED').prop('disabled', true);
+          }
+        }
+      });
+    });
+  });
+</script>
+
+
+
+
+
+
+
+
+{% endblock %}

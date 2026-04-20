@@ -1,0 +1,274 @@
+{% extends "user_temp/user_base.html" %}
+{% block content %}
+{% load static %}
+
+<!-- AD Products Detail Page Top Container ...... -->
+<div class="AD_productDetails_container">
+  <div class="AD_productDetails_image-section">
+    <!-- Main Image -->
+    <img src="{{ product.product_image_1.url }}" alt="{{ product.product_name }}" class="AD_productDetails_main-image"
+      id="mainImage" />
+    <!-- Thumbnails -->
+    <div class="AD_productDetails_thumbnails">
+      {% if product.product_image_1 %}
+      <img src="{{ product.product_image_1.url }}" onclick="changeImage(this.src)" />
+      {% endif %}
+      {% if product.product_image_2 %}
+      <img src="{{ product.product_image_2.url }}" onclick="changeImage(this.src)" />
+      {% endif %}
+      {% if product.product_image_3 %}
+      <img src="{{ product.product_image_3.url }}" onclick="changeImage(this.src)" />
+      {% endif %}
+      {% if product.product_image_4 %}
+      <img src="{{ product.product_image_4.url }}" onclick="changeImage(this.src)" />
+      {% endif %}
+      {% if product.product_image_5 %}
+      <img src="{{ product.product_image_5.url }}" onclick="changeImage(this.src)" />
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="AD_productDetails_details">
+    <h1><strong>{{ product.product_name }}</strong></h1>
+    <p>{{ product.product_short_description }}</p>
+    <div class="AD_productDetails_price">
+      Rs. <span id="min_price">{{ product.product_min_price }}</span>
+      <span class="AD_productDetails_old-price" id="max_price">{{ product.product_max_price }}</span>
+    </div>
+    <div class="AD_productDetails_quantity">
+      Quantity:
+      <button type="button" onclick="decreaseQty()">-</button>
+      <span id="qty">0</span>
+      <button type="button" onclick="increaseQty()">+</button>
+    </div>
+    <div class="AD_productDetails_available" style='visibility: hidden;'>
+      Available Quantity (<span id="available_qty">{{ product.product_quantity }}</span>)
+     
+    </div>
+     <span id="error_msg" style="color: rgb(0, 88, 19); display: none; font-weight: 500; font-size: 16px;"></span>
+    <div class="AD_productDetails_ratings">
+      <img style="width: 30px;" src="/static/images/product_detail_imgs/satisfaction.png"> 50 Ratings &nbsp;&nbsp;
+      <img style="width: 30px;" src="/static/images/product_detail_imgs/feedback.png"> 50 Reviews
+    </div>
+
+    <div class="AD_productDetails_buttons">
+      <form id="cartForm">
+        {% csrf_token %}
+        <input type="hidden" name="product_id" value="{{ product.id }}">
+        <input type="hidden" name="quantity" id="cartQty" value="{{ cart_quantity|default:1 }}">
+        {% if product_in_cart %}
+        <button type="button" class="AD_productDetails_add-to-cart" id="cartBtn" onclick="removeFromCart()">REMOVE
+          CART</button>
+        {% else %}
+        <button type="button" class="AD_productDetails_add-to-cart" id="cartBtn" onclick="addToCart()">ADD TO
+          CART</button>
+        {% endif %}
+      </form>
+
+      <form action="{% url 'Checkout_Address' %}" method="post" id="buyForm">
+        {% csrf_token %}
+        <input type="hidden" name="product_id" value="{{ product.id }}">
+        <input type="hidden" name="quantity" id="buy_qty" value="{{ cart_quantity|default:1 }}">
+        <button type="submit" class="AD_productDetails_buy">BUY</button>
+      </form>
+    </div>
+
+    {% comment %} <div class="AD_productDetails_info">
+      <div><img style="width: 35px;" src="/static/images/product_detail_imgs/delivery-truck.png"> Delivery Charge</div>
+      <div><img style="width: 35px;" src="/static/images/product_detail_imgs/delivery-status.png"> Not Returnable</div>
+      <div><img style="width: 35px;" src="/static/images/product_detail_imgs/dollar.png"> Payment</div>
+    </div> {% endcomment %}
+  </div>
+</div>
+
+<script>
+  let qty = {{ cart_quantity|default:1 }};
+  const unitMinPrice = {{ product.product_min_price }};
+  const unitMaxPrice = {{ product.product_max_price }};
+  const totalAvailableQty = {{ product.product_quantity }};
+  const productInCart = {{ product_in_cart|yesno:"true,false" }};
+  const originalQty = {{ cart_quantity|default:1 }};
+
+
+  
+  function updateDisplay() {
+  document.getElementById('qty').innerText = qty;
+  document.getElementById('cartQty').value = qty;
+  document.getElementById('buy_qty').value = qty;
+
+  document.querySelector(".AD_productDetails_price").innerHTML =
+    `Rs. ${unitMinPrice * qty}<span class="AD_productDetails_old-price"> ${unitMaxPrice * qty}</span>`;
+
+  const availableLeft = totalAvailableQty - qty;
+  document.getElementById('available_qty').innerText = availableLeft >= 0 ? availableLeft : 0;
+
+  document.getElementById('error_msg').style.display = 'none';
+
+  // Disable logic: if qty == 1 and available == 0
+  const addToCartBtn = document.getElementById('cartBtn');
+  const buyBtn = document.querySelector('.AD_productDetails_buy');
+
+  if (qty === 1 && availableLeft <= 0) {
+    addToCartBtn.disabled = true;
+    buyBtn.disabled = true;
+
+    addToCartBtn.style.opacity = '0.5';
+    buyBtn.style.opacity = '0.5';
+
+    showError("This product is currently out of stock.");
+  } else {
+    addToCartBtn.disabled = false;
+    buyBtn.disabled = false;
+
+    addToCartBtn.style.opacity = '1';
+    buyBtn.style.opacity = '1';
+  }
+}
+
+
+  function increaseQty() {
+    if (qty < totalAvailableQty) {
+      qty++;
+      updateDisplay();
+      checkChangeForUpdate();
+    } else {
+      showError("Cannot add more than available quantity!");
+    }
+  }
+
+  function decreaseQty() {
+    if (qty > 1) {
+      qty--;
+      updateDisplay();
+      checkChangeForUpdate();
+    }
+  }
+
+  function showError(message) {
+    const errorMsg = document.getElementById('error_msg');
+    errorMsg.innerText = message;
+    errorMsg.style.display = 'block';
+  }
+
+  function checkChangeForUpdate() {
+    const btn = document.getElementById('cartBtn');
+    if (productInCart && qty !== originalQty) {
+      btn.innerText = 'UPDATE CART';
+      btn.onclick = updateCart;
+    } else if (productInCart && qty === originalQty) {
+      btn.innerText = 'REMOVE CART';
+      btn.onclick = removeFromCart;
+    }
+  }
+
+  function addToCart() {
+    const form = document.getElementById("cartForm");
+    const formData = new FormData(form);
+
+    fetch("{% url 'add_to_cart' %}", {
+      method: "POST",
+      headers: {
+        "X-CSRFToken": form.csrfmiddlewaretoken.value
+      },
+      body: formData
+    }).then(res => res.json())
+      .then(data => {
+        if (data.status === "added") {
+          alert("Product added to cart.");
+          location.reload();
+        } else if (data.status === "not_logged_in") {
+          alert("Please log in to add to cart.");
+        } else {
+          alert(data.message || "Something went wrong.");
+        }
+      });
+  }
+
+  function updateCart() {
+    const form = document.getElementById("cartForm");
+    const formData = new FormData(form);
+
+    fetch("{% url 'add_to_cart' %}", {
+      method: "POST",
+      headers: {
+        "X-CSRFToken": form.csrfmiddlewaretoken.value
+      },
+      body: formData
+    }).then(res => res.json())
+      .then(data => {
+        if (data.status === "added") {
+          alert("Cart updated.");
+          location.reload();
+        } else {
+          alert("Update failed.");
+        }
+      });
+  }
+
+  function removeFromCart() {
+    const form = document.getElementById("cartForm");
+    const formData = new FormData(form);
+
+    fetch("{% url 'remove_from_cart' %}", {
+      method: "POST",
+      headers: {
+        "X-CSRFToken": form.csrfmiddlewaretoken.value
+      },
+      body: formData
+    }).then(res => res.json())
+      .then(data => {
+        if (data.status === "removed") {
+          alert("Product removed from cart.");
+          location.reload();
+        } else {
+          alert("Remove failed.");
+        }
+      });
+  }
+
+  function changeImage(src) {
+    document.getElementById('mainImage').src = src;
+  }
+
+  window.onload = updateDisplay;
+</script>
+
+
+<!-- AD products Description Section .......  -->
+
+<div class="AD_productDetails_description">
+  <h2>About this item</h2>
+  <p>
+    {{product.product_long_description}}
+  </p>
+</div>
+
+
+<!-- AD Product Details Page Decuments images Section  ......   -->
+
+<br><br>
+<h2 style="text-align: center;">Products Cirtification </h2>
+<div class="AD_productDetail_documents_container">
+  <div class="AD_productDetail_documents_card">
+    {% if product.certification_image_1 %}
+      <img src="{{ product.certification_image_1.url }}" onclick="changeImage(this.src)" />
+      {% endif %}
+    <div class="AD_productDetail_documents_title">Document 1</div>
+  </div>
+  <div class="AD_productDetail_documents_card">
+    {% if product.certification_image_2 %}
+      <img src="{{ product.certification_image_2.url }}" onclick="changeImage(this.src)" />
+      {% endif %}
+    <div class="AD_productDetail_documents_title">Document 2</div>
+  </div>
+  <div class="AD_productDetail_documents_card">
+     {% if product.certification_image_3 %}
+      <img src="{{ product.certification_image_3.url }}" onclick="changeImage(this.src)" />
+      {% endif %}
+    <div class="AD_productDetail_documents_title">Document 3</div>
+  </div>
+</div>
+
+
+{% endblock %}
+

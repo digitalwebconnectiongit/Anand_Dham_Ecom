@@ -1,0 +1,83 @@
+/* Fixed Navbar */
+    .AD_base_nav_container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      background-color: #852c40;
+      color: white;
+      z-index: 999;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .AD_base_nav_logo img {
+      width: 130px;
+      height: auto;
+    }
+
+    .AD_base_nav_desktop {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .AD_base_nav_icon {
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+    }
+
+    .AD_base_nav_right_mobile {
+      display: none;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .AD_base_nav_mobile_drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 250px;
+      height: 100%;
+      background-color: #852c40;
+      color: white;
+      transition: right 0.3s ease-in-out;
+      padding: 20px;
+      z-index: 1000;
+      box-shadow: -2px 0 5px rgba(0, 0, 0, 0.3);
+    }
+
+    .AD_base_nav_mobile_drawer.open {
+      right: 0;
+    }
+
+    .AD_base_nav_mobile_drawer span {
+      display: block;
+      margin: 15px 0;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* Responsive */
+    @media screen and (max-width: 768px) {
+      .AD_base_nav_desktop {
+        display: none;
+      }
+
+      .AD_base_nav_right_mobile {
+        display: flex;
+      }
+
+    }
+
+    /* Content wrapper to prevent overlap with fixed navbar */
+    .page-wrapper {
+      padding-top: 130px; /* adjust if navbar height changes */
+    }
+
+
+    

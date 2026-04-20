@@ -1,0 +1,193 @@
+{% extends "aanand_dham_dash_temp/aanand_dham_base.html" %}
+{% block content %}
+{% load static %}
+
+<div class="AD_register_user_orders_container">
+    <h2 class="AD_register_user_orders_heading">All Orders for {{ user.full_name }}</h2>
+    <div class="AD_register_user_orders_table_wrapper">
+        <table class="AD_register_user_orders_table">
+            <thead>
+                <tr>
+                    <th>Sr No.</th>
+                    <th>Username</th>
+                    <th>Product (Price)</th>
+                    <th>Order ID</th>
+                    <th>Quantity</th>
+                    <th>Address</th>
+                    <th>Payment Method</th>
+                    <th>Payment Status</th>
+                    <th>Order Status</th>
+                    <th>Order Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ order.user.full_name }}</td>
+                    <td>{{ order.product.product_name }} (₹{{ order.product.product_min_price }})</td>
+                    <td>#{{ order.id }}</td>
+                    <td>{{ order.quantity }}</td>
+                    <td>
+                        {% if order.address %}
+                        {{ order.address.street_address }}, {{ order.address.city }},
+                        {{ order.address.state }}, {{ order.address.pincode }},
+                        {{ order.address.country }}
+                        {% else %}
+                        {{ order.city }}, {{ order.state }}, {{ order.pincode }}, {{ order.country }}
+                        {% endif %}
+                    </td>
+                  <td>
+    <select class="status-dropdown" data-order-id="{{ order.id }}" data-field="payment_method">
+        {% for key, label in PAYMENT_METHOD_CHOICES %}
+        <option value="{{ key }}" {% if order.payment_method == key %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+</td>
+
+<td>
+    <select class="status-dropdown" data-order-id="{{ order.id }}" data-field="payment_status">
+        {% for key, label in PAYMENT_STATUS_CHOICES %}
+        <option value="{{ key }}" {% if order.payment_status == key %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+</td>
+
+<td>
+    <select class="status-dropdown" data-order-id="{{ order.id }}" data-field="order_status">
+        {% for key, label in ORDER_STATUS_CHOICES %}
+        <option value="{{ key }}" {% if order.order_status == key %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+</td>
+
+
+                    <td>{{ order.created_at|date:"d M Y, h:i A" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="10">No orders found for this user.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $(".status-dropdown").change(function () {
+            let orderId = $(this).data("order-id");
+            let field = $(this).data("field");
+            let value = $(this).val();
+
+            $.ajax({
+                url: "{% url 'update_order_status' %}",
+                method: "POST",
+                data: {
+                    order_id: orderId,
+                    field: field,
+                    value: value,
+                    csrfmiddlewaretoken: '{{ csrf_token }}'
+                },
+                success: function (response) {
+                    if (response.status === "success") {
+                        alert("Order updated successfully.");
+                    } else {
+                        alert("Error: " + response.message);
+                    }
+                }
+            });
+        });
+    });
+</script>
+
+<script>
+  function updateOrderField(orderId, field, value) {
+    fetch(`/update-order-field/${orderId}/`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRFToken': '{{ csrf_token }}'
+      },
+      body: JSON.stringify({ field: field, value: value })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        console.log(`${field} updated successfully.`);
+      } else {
+        alert('Error: ' + (data.error || 'Failed to update.'));
+      }
+    })
+    .catch(err => alert('Something went wrong.'));
+  }
+
+  document.querySelectorAll('.payment-method-dropdown').forEach(drop => {
+    drop.addEventListener('change', function () {
+      updateOrderField(this.dataset.orderId, 'payment_method', this.value);
+    });
+  });
+
+  document.querySelectorAll('.payment-status-dropdown').forEach(drop => {
+    drop.addEventListener('change', function () {
+      updateOrderField(this.dataset.orderId, 'payment_status', this.value);
+    });
+  });
+
+  document.querySelectorAll('.order-status-dropdown').forEach(drop => {
+    drop.addEventListener('change', function () {
+      updateOrderField(this.dataset.orderId, 'order_status', this.value);
+    });
+  });
+</script>
+
+
+<style>
+    .AD_register_user_orders_container {
+        padding: 20px;
+        font-family: Arial, sans-serif;
+    }
+
+    .AD_register_user_orders_heading {
+        text-align: center;
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .AD_register_user_orders_table_wrapper {
+        overflow-x: auto;
+    }
+
+    .AD_register_user_orders_table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 1100px;
+    }
+
+    .AD_register_user_orders_table th,
+    .AD_register_user_orders_table td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: center;
+    }
+
+    .AD_register_user_orders_table th {
+        background-color: #f9f9f9;
+    }
+
+    @media (max-width: 768px) {
+        .AD_register_user_orders_table {
+            font-size: 12px;
+        }
+
+        .AD_register_user_orders_heading {
+            font-size: 18px;
+        }
+    }
+</style>
+
+
+{% endblock %}

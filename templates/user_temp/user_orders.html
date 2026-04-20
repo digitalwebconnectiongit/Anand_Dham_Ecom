@@ -1,0 +1,165 @@
+
+{% extends "user_temp/user_base.html" %}
+{% block content %}
+{% load static %}
+
+ <div class="User_order_page_container">
+    <h2 class="User_order_page_heading">Your Orders</h2>
+
+    {% if orders %}
+      {% for order in orders %}
+        <a href="{% url 'user_order_status' order.id %}" class="User_order_page_link">
+          <div class="User_order_page_card">
+            <div class="User_order_page_left">
+              <img src="{{ order.product.product_image_1.url }}" alt="Product Image" class="User_order_page_image" />
+            </div>
+            <div class="User_order_page_right">
+              <div class="User_order_page_row">
+                <h3 class="User_order_page_product_name">{{ order.product.product_name }}</h3>
+                <!-- Optional Cancel Button -->
+                <!-- <button class="User_order_page_cancel_btn">Cancel</button> -->
+              </div>
+              <p><strong>Quantity:</strong> {{ order.quantity }}</p>
+              <p><strong>Price:</strong> ₹{{ order.total_amount }}</p>
+              <p class="User_order_page_status_line">
+                <span class="User_order_page_payment_method">{{ order.get_payment_method_display }}</span>
+                ( <span class="User_order_page_payment_status">{{ order.get_payment_status_display }}</span> )
+                <span class="User_order_page_order_status">
+                  {% if order.order_status == 'PLACED' %}
+                    Your order is placed ({{ order.created_at|date:"d/m/Y" }})
+                  {% elif order.order_status == 'SHIPPING' %}
+                    Your order is shipping
+                  {% elif order.order_status == 'DELIVERING' %}
+                    Your order will be delivered today
+                  {% elif order.order_status == 'DELIVERED' %}
+                    Your order was delivered successfully
+                  {% endif %}
+                </span>
+              </p>
+              <p class="User_order_page_date">Date: {{ order.created_at|date:"d/m/Y" }}</p>
+            </div>
+          </div>
+        </a>
+      {% endfor %}
+    {% else %}
+      <p>No orders found.</p>
+    {% endif %}
+  </div>
+
+
+<style>
+  .User_order_page_container {
+  padding: 20px;
+  max-width: 90%;
+  margin: auto;
+}
+
+.User_order_page_heading {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.User_order_page_card {
+  display: flex;
+  flex-direction: row;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 5px rgba(0,0,0,0.05);
+}
+
+.User_order_page_left {
+  flex: 1;
+  min-width: 120px;
+  max-width: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.User_order_page_image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.User_order_page_right {
+  flex: 2;
+  padding: 15px;
+  position: relative;
+}
+
+.User_order_page_row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.User_order_page_product_name {
+  font-size: 18px;
+  margin: 0;
+}
+
+.User_order_page_cancel_btn {
+  background-color: #842029;
+  color: #fff;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.User_order_page_status_line {
+  color: #198754;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.User_order_page_payment_method,
+.User_order_page_payment_status,
+.User_order_page_order_status {
+  margin-right: 8px;
+}
+
+.User_order_page_order_status {
+  float: right;
+}
+
+.User_order_page_date {
+  margin-top: 8px;
+  color: #333;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .User_order_page_card {
+    flex-direction: column;
+  }
+
+  .User_order_page_left,
+  .User_order_page_right {
+    max-width: 100%;
+  }
+
+  .User_order_page_row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .User_order_page_cancel_btn {
+    margin-top: 10px;
+    align-self: flex-end;
+  }
+
+  .User_order_page_status_line {
+    display: block;
+  }
+}
+
+    </style>
+
+
+
+{% endblock  %}

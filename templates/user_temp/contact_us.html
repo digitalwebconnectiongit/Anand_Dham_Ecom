@@ -1,0 +1,131 @@
+{% extends "user_temp/user_base.html" %}
+{% block content %}
+{% load static %}
+
+<style>
+    .AD_ContactUS_container {
+        margin: 20px auto;
+        max-width: 85%;
+    }
+
+    .AD_ContactUS_container h2 {
+        text-align: center;
+        font-size: 32px;
+        color: black;
+        margin-bottom: 20px;
+    }
+
+    .AD_ContactUS_container p {
+        font-size: 24px;
+        line-height: 1.6;
+        color: #1b1b1b;
+        text-align: justify;
+    }
+    .AD_ContactUS_container_img {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+        padding: 20px;
+    }
+    .AD_ContactUS_container_img_prod {
+        width: calc(50% - 16px);
+        max-width: 100%;
+        height: auto;
+        object-fit: cover;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .AD_ContactUS_container_img_prod h2{
+        text-align: center;
+        font-size: 24px;
+    }
+    .AD_ContactUS_container_img_prod label {
+        margin-top: 10px;
+        margin-bottom: 5px;
+        font-size: 20px;
+    }
+    .AD_ContactUS_container_img_prod_div{
+        margin-top: 20px;
+    }
+    .AD_ContactUS_container_img_prod_div button{ 
+        background: #7c0721;
+        font-size: 18px;
+        color: white;
+        padding: 5px 51px;
+    }
+    .AD_ContactUS_container_img_prod_div input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #000000;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+
+    .AD_ContactUS_container_img_prod:hover {
+        transform: scale(1.03);
+    }
+
+    /* Small screens: 1 image per row */
+    @media (max-width: 768px) {
+        .AD_ContactUS_container_img_prod {
+            width: 100%;
+        }
+    }
+
+    /* Large screens: 4 per row */
+    @media (min-width: 1024px) {
+        .AD_ContactUS_container_img_prod {
+            width: calc(40% - 16px);
+            padding: 30px;
+        }
+    }
+</style>
+
+<div class="AD_ContactUS_container">
+    <h2>AANAND DHAM </h2>
+    <p>
+        ANAND DHAM provides a caring home with quality services for the mentally challenged adults and encourages their
+        assisted living with independence and dignity.
+    </p>
+</div>
+
+
+
+<div class="AD_ContactUS_container_img">
+    <img class="AD_ContactUS_container_img_prod" src="/static/images/AD_aboutus_imgs/ananddham1.jpg">
+    <div class="AD_ContactUS_container_img_prod">
+        <h2>Contact Us </h2>
+
+        <div class="AD_ContactUS_container_img_prod_div">
+            <label for="Full Name ">Full Name :</label><br>
+            <input type="text" id="Full Name " name="FullName" placeholder="Your Full Name" required>
+        </div>
+
+          <div class="AD_ContactUS_container_img_prod_div">
+            <label for="Email ">Email :</label><br>
+            <input type="text" id="Email " name="Email" placeholder="Your Email ID" required>
+        </div>
+
+          <div class="AD_ContactUS_container_img_prod_div">
+            <label for="Mobile No.">Mobile No.:</label><br>
+            <input type="text" id="mobiel" name="mobile" placeholder="Your Mobile Number" required>
+        </div>
+
+          <div class="AD_ContactUS_container_img_prod_div">
+            <label for="Messages">Message :</label><br>
+            <input style="    height: 110px;" type="text" id="MEssage" name="massege" placeholder="Your Messages" required>
+        </div>
+
+        <div class="AD_ContactUS_container_img_prod_div">
+          <button > Sumbit </button>
+        </div>
+
+
+    </div>
+</div>
+
+
+
+{% endblock %}

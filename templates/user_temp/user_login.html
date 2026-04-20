@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Registration</title>
+    <style>
+        .AD_useR_login_container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+
+        .AD_useR_login_left {
+            display: flex;
+            gap: 3px;
+            background-color: #7b2e3a;
+            padding: 10px;
+            max-width: 400px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .AD_useR_login_column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            animation-duration: 8s;
+            animation-iteration-count: infinite;
+        }
+
+        .AD_useR_login_column.col1 {
+            animation-name: scroll-up;
+        }
+
+        .AD_useR_login_column.col2 {
+            animation-name: scroll-down;
+        }
+
+        .AD_useR_login_column.col3 {
+            animation-name: scroll-up;
+        }
+
+        {% comment %} @keyframes scroll-up {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(-50%);
+            }
+        }
+
+        @keyframes scroll-down {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(50%);
+            }
+        } {% endcomment %}
+
+        .AD_useR_login_box {
+            background-color: #ddd;
+            height: 105px;
+            flex-shrink: 0;
+        }
+
+        .AD_useR_login_box img {
+            width: 131px;
+            height: 105px;
+        }
+        .AD_useR_login_form {
+            background-color: #fff;
+            border: 1px solid #ccc;
+            padding: 30px 20px;
+            max-width: 400px;
+            width: 100%;
+            margin-left: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        .AD_useR_login_form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .AD_useR_login_label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .AD_useR_login_input {
+            width: 95%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .AD_useR_login_checkbox {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .AD_useR_login_checkbox input {
+            margin-right: 10px;
+        }
+
+        .AD_useR_login_submit {
+            background-color: #7b2e3a;
+            color: #fff;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .AD_useR_login_container {
+                align-items: center;
+            }
+
+            .AD_useR_login_form {
+                margin-left: 0;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1 style="text-align: center;">User Login</h1>
+    <div class="AD_useR_login_container">
+        <div class="AD_useR_login_left">
+            <!-- Column 1 -->
+            <div class="AD_useR_login_column col1">
+                <div class="AD_useR_login_box"><img
+                        src='\static\images\user_login_imgs\birthday celebration of shri Rajubhai.jpeg'></div>
+                <div class="AD_useR_login_box"><img src='\static\images\user_login_imgs\box-making.jpg'></div>
+                <div class="AD_useR_login_box"><img src='\static\images\user_login_imgs\birthday celebration.jpeg'>
+                </div>
+            </div>
+            <!-- Column 2 -->
+            <div class="AD_useR_login_column col2">
+                <div class="AD_useR_login_box"><img src='\static\images\user_login_imgs\football-ananddham.jpg'></div>
+                <div class="AD_useR_login_box"><img src='\static\images\user_login_imgs\img7.jpg'></div>
+                <div class="AD_useR_login_box"><img src='\static\images\user_login_imgs\img11.jpg'></div>
+            </div>
+            <!-- Column 3 -->
+            <div class="AD_useR_login_column col3">
+                <div class="AD_useR_login_box"><img src='\static\images\user_login_imgs\paper-making.jpg'></div>
+                <div class="AD_useR_login_box"><img src='\static\images\user_login_imgs\passbowl-ananddham2.jpg'></div>
+                <div class="AD_useR_login_box"><img src='\static\images\user_login_imgs\republic-function1.jpg'></div>
+            </div>
+        </div>
+
+        <form class="AD_useR_login_form" method="POST">
+            {% csrf_token %}
+            <h2>Login</h2>
+
+            <label for="email" class="AD_useR_login_label">Email ID:</label>
+            <input id="email" name="email" class="AD_useR_login_input" type="email" placeholder="Enter your Email ID"
+                required />
+
+            <label for="password" class="AD_useR_login_label">Password</label>
+            <input id="password" name="password" class="AD_useR_login_input" type="password"
+                placeholder="Enter Password" required />
+
+            <button class="AD_useR_login_submit" type="submit">LOGIN</button>
+            <div style='text-align: center;margin-top:20px'>Create New<a href='/user_registration'> Account</a></div>
+
+            {% if messages %}
+            {% for message in messages %}
+            <div class="error-message">{{ message }}</div>
+            {% endfor %}
+            {% endif %}
+        </form>
+    </div>
+
+</body>
+</html>

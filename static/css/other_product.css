@@ -1,0 +1,198 @@
+
+/* AD Other Page Top Slider Section  */
+
+    .AD_other_page_top_slider_wrapper {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      background-color: #f9f9f9;
+      overflow: hidden;
+    }
+
+    .AD_other_page_top_slider_container {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .AD_other_page_top_slider_track {
+      display: flex;
+      width: 300%; /* 3 slides */
+      transition: transform 0.5s ease-in-out;
+      height: 100%;
+    }
+
+    .AD_other_page_top_slider_slide {
+      flex: 0 0 100%;
+      height: 200px;
+    }
+
+    .AD_other_page_top_slider_slide img {
+      width: 70%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+
+
+
+
+/* AD Best Seller Other Product Page list  */
+
+.AD_other_page_best_products_section {
+    max-width: 90%;
+    margin: 0 auto;
+    padding: 2rem;
+    font-family: Arial, sans-serif;
+}
+
+.AD_other_page_best_products_section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.AD_other_page_best_products_section-header h2 {
+    font-weight: bold;
+    font-size: 30px;
+    color: #000;
+}
+
+.AD_other_page_best_products_section-header a {
+    font-size: 0.9rem;
+    color: #000;
+    text-decoration: none;
+}
+
+.AD_other_page_best_products_section-cards {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.AD_other_page_best_products_section-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    padding-bottom: 1rem;
+}
+
+.AD_other_page_best_products_section-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px 12px 0 0;
+}
+
+.AD_other_page_best_products_section-card-title {
+    font-weight: 600;
+    font-size: 20px;
+    margin: 0.5rem 0 0.25rem 0;
+}
+
+.AD_other_page_best_products_section-price {
+    font-weight: 600;
+    color: #cc0000;
+}
+
+.AD_other_page_best_products_section-price .old-price {
+    text-decoration: line-through;
+    color: #888;
+    font-weight: normal;
+    margin-right: 0.5rem;
+}
+
+.AD_other_page_best_products_section_btn {
+    margin-top: 10px;
+}
+
+.AD_other_page_best_products_section_cart_btn {
+    background-color: white;
+    color: black;
+    font-weight: 600;
+    border: 1px solid;
+    border-radius: 3px;
+    padding: 4px 30px;
+}
+
+.AD_other_page_best_products_section_buy_btn {
+    background-color: rgba(131, 39, 62, 1);
+    color: rgb(255, 255, 255);
+    font-weight: 600;
+    border: 1px solid;
+    border-radius: 3px;
+    padding: 5px 30px;
+}
+
+@media (max-width: 1024px) {
+    .AD_other_page_best_products_section-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 5px;
+    }
+
+    .AD_other_page_best_products_section-header h2 {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .AD_other_page_best_products_section-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .AD_other_page_best_products_section {
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 1rem;
+        font-family: Arial, sans-serif;
+    }
+
+    .AD_other_page_best_products_section-card img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 12px 12px 0 0;
+    }
+
+    .AD_other_page_best_products_section-card-title {
+        font-weight: 600;
+        font-size: 16px;
+        margin: 0.5rem 0 0.25rem 0;
+    }
+
+    .AD_other_page_best_products_section_cart_btn {
+        background-color: white;
+        color: black;
+        font-weight: 600;
+        border: 1px solid;
+        border-radius: 3px;
+        padding: 4px 25px;
+    }
+
+    .AD_other_page_best_products_section_buy_btn {
+        background-color: rgba(131, 39, 62, 1);
+        color: rgb(255, 255, 255);
+        font-weight: 600;
+        border: 1px solid;
+        border-radius: 3px;
+        padding: 5px 25px;
+    }
+
+}
+
+@media (max-width: 420px) {
+    .AD_other_page_best_products_section-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .AD_other_page_best_products_section-card-title {
+        font-weight: 600;
+        font-size: 14px;
+        margin: 0.5rem 0 0.25rem 0;
+    }
+}

@@ -1,0 +1,256 @@
+{% extends "user_temp/user_base.html" %}
+{% block content %}
+{% load static %}
+
+<style>
+    .AD_Payment_Page_container {
+        max-width: 85%;
+        margin: 20px auto;
+        background-color: #fff;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        font-family: sans-serif;
+    }
+
+    .AD_Payment_Page_address {
+        margin-bottom: 25px;
+        border: 1px solid #000;
+        padding: 15px;
+        border-radius: 6px;
+    }
+
+    .AD_Payment_Page_address p {
+        font-size: 18px;
+        margin: 4px 0;
+    }
+
+    .AD_Payment_Page_address span {
+        font-size: 17px;
+        display: block;
+        margin-top: 5px;
+    }
+
+    .AD_Payment_Page_main {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px;
+    }
+
+    .AD_Payment_Page_left,
+    .AD_Payment_Page_right {
+        flex: 1 1 300px;
+    }
+
+    .AD_Payment_Page_product_item {
+        display: flex;
+        background: #f0f0f0;
+        padding: 10px;
+        gap: 15px;
+        font-size: 17px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        align-items: center;
+    }
+
+    .AD_Payment_Page_product_item img {
+        width: 65px;
+        height: auto;
+        border-radius: 5px;
+    }
+
+    .AD_Payment_Page_payment_mode p {
+        font-size: 18px;
+        margin: 15px 0 10px;
+        font-weight: 600;
+    }
+
+    .AD_Payment_Page_payment_mode label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 17px;
+    }
+
+    .AD_Payment_Page_coupon_box {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .AD_Payment_Page_coupon_box input[type="text"] {
+        flex: 1;
+        padding: 10px;
+        font-size: 16px;
+        height: 45px;
+    }
+
+    .AD_Payment_Page_coupon_box button {
+        background-color: #89223B;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 4px;
+        height: 45px;
+        cursor: pointer;
+    }
+
+    .AD_Payment_Page_summary {
+        background: #f9f9f9;
+        padding: 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 17px;
+    }
+
+    .AD_Payment_Page_summary p {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+
+    .AD_Payment_Page_summary p del {
+        color: red;
+    }
+
+    .AD_Payment_Page_summary p strong {
+        font-weight: bold;
+    }
+
+    .AD_Payment_Page_button_container {
+        margin-top: 20px;
+        text-align: right;
+    }
+
+    .AD_Payment_Page_button_container button {
+        background-color: #89223B;
+        color: white;
+        padding: 10px 25px;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+        .AD_Payment_Page_main {
+            flex-direction: column;
+        }
+
+        .AD_Payment_Page_coupon_box {
+            flex-direction: column;
+        }
+
+        .AD_Payment_Page_button_container {
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="AD_Payment_Page_container">
+    <!-- Address Section -->
+    <div class="AD_Payment_Page_address">
+        <p><strong>Delivery Address</strong> &nbsp; <span style="font-size: 14px;">()</span></p>
+        <p><strong>By :</strong> {{ user.full_name }}</p>
+        <span>{{ address.landmark }}, {{ address.address }}, {{ user.user_city }},
+              {{ user.user_state }}, {{ user.user_country }}, {{ user.user_pincode }}</span>
+        <span style="font-weight: 600;">Mobile No. : {{ user.user_phone }} </span>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="AD_Payment_Page_main">
+        <!-- Left Section -->
+        <div class="AD_Payment_Page_left">
+            <div class="AD_Payment_Page_product_item">
+                <img src="{{ product.product_image_1.url }}" alt="{{ product.product_name }}">
+                <div>
+                    <span>{{ product.product_name }}</span><br>
+                    <span>Rs. {{ product.product_min_price }}</span><br>
+                    <span>Qty: {{ quantity }}</span>
+                </div>
+            </div>
+
+            <!-- Payment Mode -->
+            <div class="AD_Payment_Page_payment_mode">
+                <p>Choose Payments Mode</p>
+                {% comment %} <label><input type="radio" name="payment"> Case on Delivery</label> {% endcomment %}
+                <label><input type="radio" name="payment"> UPI</label>
+                <label><input type="radio" name="payment"> Cards</label>
+            </div>
+        </div>
+
+        <!-- Right Section -->
+        <div class="AD_Payment_Page_right">
+            <div class="AD_Payment_Page_coupon_box">
+                <input type="text" placeholder="Coupon Code">
+                <button>APPLY</button>
+            </div>
+
+            <div class="AD_Payment_Page_summary">
+                <p>Products Count: <span>({{ total_quantity }})</span></p>
+                <p>Total MRP: <span>Rs. {{ total_min_price }}</span></p>
+                <p>Discount on MRP: <span><del>Rs. {{ total_discount }}</del></span></p>
+                <p>Platform Fee: <span>Rs. {{ platform_fee }}</span></p>
+                <p>Delivery Fee:  <span>Rs. {{ delivery_fee }}</span></p>
+                <p>Coupon Code Off: <span>Rs. {{ coupon_discount }}</span></p>
+                <p><strong>Total Amount:</strong> <span><strong>Rs. {{ final_amount }}</strong></span></p>
+            </div>
+
+            <div class="AD_Payment_Page_button_container">
+             
+                    <input type="hidden" name="payment_method" id="selected_payment_method" value="COD">
+                   <div class="AD_Payment_Page_button_container">
+                        <button type="button" onclick="placeOrder()">Payments</button>
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+% csrf_token %}
+<script>
+    function placeOrder() {
+        const selectedMethod = document.querySelector('input[name="payment"]:checked');
+        if (!selectedMethod) {
+            alert("Please select a payment method.");
+            return;
+        }
+
+        const paymentMethod = selectedMethod.value;
+
+        fetch("{% url 'place_order' %}", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": "{{ csrf_token }}"
+            },
+            body: JSON.stringify({
+                payment_method: paymentMethod
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showPopup(data.message, data.redirect_url);
+            } else {
+                alert(data.message);
+            }
+        });
+    }
+
+    function showPopup(message, redirectUrl) {
+        const popup = document.createElement("div");
+        popup.innerHTML = `
+            <div style="position: fixed; top: 40%; left: 50%; transform: translate(-50%, -50%);
+                        background: white; padding: 20px; border: 2px solid black; z-index: 10000;
+                        text-align: center; width: 300px;">
+                <p>${message}</p>
+                <button onclick="window.location.href='${redirectUrl}'">OK</button>
+            </div>
+        `;
+        document.body.appendChild(popup);
+    }
+</script>
+
+{% endblock %}
+
+

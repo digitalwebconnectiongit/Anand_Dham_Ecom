@@ -1,0 +1,87 @@
+{% extends "user_temp/user_base.html" %}
+{% block content %}
+{% load static %}
+{% load static %}
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Your Cart</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<div class="AD_userCarts_page_top_container">
+  {% for cart in cart_items %}
+  <div class="AD_userCarts_page_top_item" id="cart_item_{{ cart.id }}">
+    <div class="AD_userCarts_page_top_row">
+      <input type="checkbox" checked onchange="updateSummary()">
+      <img src="{{ cart.product.product_image_1.url }}" class="AD_userCarts_page_top_image" alt="Product" />
+      <div class="AD_userCarts_page_top_details">
+        <h2>{{ cart.product.product_name }}</h2>
+        <p>{{ cart.product.product_short_description }}</p>
+        <div class="AD_userCarts_page_top_price">
+          Rs. {{ cart.product.product_min_price }}
+        </div>
+        <div class="AD_userCarts_page_top_quantity">
+          Quantity:
+          <input type="number" value="{{ cart.quantity }}" min="1" class="AD_userCarts_page_top_qty"
+                 onchange="updateQuantity({{ cart.id }}, this.value)">
+        </div>
+        <div class="AD_userCarts_page_top_buttons">
+          <button onclick="removeCartItem({{ cart.id }})">REMOVE FROM CART</button>
+          <button>BUY</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+
+  <div class="AD_userCarts_page_top_footer">
+    <div class="AD_userCarts_page_top_total">
+      Total Products: {{ total_quantity }} &nbsp;&nbsp; Total Price: Rs. {{ total_price }}
+    </div>
+    <button class="AD_userCarts_page_top_placeorder">Place Order</button>
+  </div>
+</div>
+
+<script>
+  function updateQuantity(cartId, newQty) {
+    $.ajax({
+      url: "{% url 'update_cart_quantity' %}",
+      type: "POST",
+      data: {
+        'cart_id': cartId,
+        'quantity': newQty,
+        'csrfmiddlewaretoken': '{{ csrf_token }}'
+      },
+      success: function () {
+        location.reload(); // Optional
+      }
+    });
+  }
+
+  function removeCartItem(cartId) {
+    $.ajax({
+      url: "{% url 'delete_cart_item' %}",  // ✅ updated to match new view name
+      type: "POST",
+      data: {
+        'cart_id': cartId,
+        'csrfmiddlewaretoken': '{{ csrf_token }}'
+      },
+      success: function () {
+        $(`#cart_item_${cartId}`).remove();
+        location.reload(); // Optional
+      },
+      error: function(xhr, status, error) {
+        alert("Failed to remove item.");
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
+
+
+{% endblock %}

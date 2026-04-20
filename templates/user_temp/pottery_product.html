@@ -1,0 +1,554 @@
+{% extends 'user_temp/user_base.html' %}
+{% block content %}
+{% load static %}
+
+  {% comment %} <div class="AD_home_fixed_search_bar">
+    <input type="text" placeholder="Search products..." />
+    <button><img src="{% static 'images/user_base_imgs/search.png' %}" alt="Search" /></button>
+  </div> {% endcomment %}
+
+  <!-- AD Khakara Page Top slider HTML CSS ............ -->
+
+  <div class="AD_Pottery_page_top_slider_wrapper">
+    <div class="AD_Pottery_page_top_slider_container">
+      <div class="AD_Pottery_page_top_slider_track" id="AD_Pottery_page_top_slider_track">
+        <div class="AD_Pottery_page_top_slider_slide">
+          <img src="\static\images\Khakhra_page_imgs\slider1.jpg" alt="Slide 1" />
+        </div>
+        <div class="AD_Pottery_page_top_slider_slide">
+          <img src="\static\images\Khakhra_page_imgs\slider2.jpg" alt="Slide 2" />
+        </div>
+        <div class="AD_Pottery_page_top_slider_slide">
+          <img src="\static\images\Khakhra_page_imgs\slider3.jpg" alt="Slide 3" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentSlide = 0
+    const track = document.getElementById('AD_Pottery_page_top_slider_track')
+    const totalSlides = 3
+    
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % totalSlides
+      track.style.transform = `translateX(-${currentSlide * 100}%)`
+    }, 2000)
+  </script>
+
+ 
+<!-- AD All Best Seller Khakara Products Section  ......  -->
+
+<section class="AD_Khakara_page_best_products_section">
+  <div class="AD_Khakara_page_best_products_section-header">
+    <h2 style="border-left: 6px solid #80002a; padding-left: 10px;"> Best Products </h2>
+    <a href="#">Show More</a>
+  </div>
+  <div class="AD_Khakara_page_best_products_section-cards">
+    {% for product in pottery_products %}
+
+    <div class="AD_Khakara_page_best_products_section-card">
+      <a href="{% url 'ProductDetail' product.slug %}">
+        <img src="{{ product.product_image_1.url }}" alt="{{ product.product_name }}">
+      </a>
+      <a href="{% url 'ProductDetail' product.slug %}" style="text-decoration: none; color: inherit;">
+        <div class="AD_Khakara_page_best_products_section-card-title">{{ product.product_name|truncatechars:22 }}</div>
+      </a>
+      <a href="{% url 'ProductDetail' product.slug %}" style="text-decoration: none; color: inherit;">
+        <div class="AD_Khakara_page_best_products_section-price">
+          <span class="old-price">Rs. {{ product.product_max_price }}</span> {{ product.product_min_price }}
+
+        </div>
+      </a>
+      <div class="AD_Khakara_page_best_products_section_btn">
+        {% if product.id in user_cart_product_ids %}
+        <button class="AD_Khakara_page_best_products_section_cart_btn remove-from-cart-btn"
+          data-product-id="{{ product.id }}">
+          REMOVE CART
+        </button>
+        {% else %}
+        <button class="AD_Khakara_page_best_products_section_cart_btn add-to-cart-btn"
+          data-product-id="{{ product.id }}">
+          CART
+        </button>
+        {% endif %}
+
+        <a href="{% url 'ProductDetail' product.slug %}" style="text-decoration: none; color: inherit;">
+          <button class="AD_Khakara_page_best_products_section_buy_btn">BUY</button>
+        </a>
+      </div>
+    </div>
+    {% empty %}
+    <p>No Khakara products available.</p>
+    {% endfor %}
+  </div>
+</section>
+
+
+<!-- AD All Khakara Products Section  ..............  -->
+
+<section class="AD_Khakara_page_All_products_section">
+  <div class="AD_Khakara_page_All_products_section-header">
+    <h2 style="border-left: 6px solid #80002a; padding-left: 10px;"> Pottery's </h2>
+  </div>
+  <div id="khakara-products-wrapper" class="AD_Khakara_page_All_products_section-cards">
+    {% for product in all_pottery_productd %}
+    <div class="AD_Khakara_page_All_products_section-card">
+      <a href="{% url 'ProductDetail' product.slug %}" style="text-decoration: none; color: inherit;">
+        <img src="{{ product.product_image_1.url }}" alt="{{ product.product_name }}" />
+      </a>
+      <a href="{% url 'ProductDetail' product.slug %}" style="text-decoration: none; color: inherit;">
+        <div class="AD_Khakara_page_All_products_section-card-title">
+          {{ product.product_name|truncatechars:16 }}
+        </div>
+      </a>
+      <a href="{% url 'ProductDetail' product.slug %}" style="text-decoration: none; color: inherit;">
+        <div class="AD_Khakara_page_All_products_section-price">
+          <span class="old-price">Rs. {{ product.product_max_price }}</span> {{ product.product_min_price }}
+        </div>
+      </a>
+      <div class="AD_Khakara_page_All_products_section_btn">
+        {% if product.id in user_cart_product_ids %}
+        <button class="AD_Khakara_page_All_products_section_cart_btn remove-from-cart-btn"
+          data-product-id="{{ product.id }}">
+          REMOVE CART
+        </button>
+        {% else %}
+        <button class="AD_Khakara_page_All_products_section_cart_btn add-to-cart-btn"
+          data-product-id="{{ product.id }}">
+          CART
+        </button>
+        {% endif %}
+
+        <a href="{% url 'ProductDetail' product.slug %}" style="text-decoration: none; color: inherit;">
+          <button class="AD_Khakara_page_All_products_section_buy_btn">BUY</button>
+        </a>
+      </div>
+    </div>
+    {% empty %}
+    <p>No Khakara products available.</p>
+    {% endfor %}
+  </div>
+  <br>
+  <div class="pagination-controls" style="text-align: center; margin-top: 20px;">
+    <button id="prevBtn"><img style="width:18px;height: 15px;"
+        src="\static\images\Khakhra_page_imgs\paginationleft.png"></button>
+    <span id="pageIndicator">Page 1</span>
+    <button id="nextBtn"><img style="width:18px;height: 15px;"
+        src="\static\images\Khakhra_page_imgs\paginationright.png"></button>
+  </div>
+</section>
+
+
+<!-- add and remove cart productb js .....  -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const csrfToken = '{{ csrf_token }}';
+
+    // Function to handle Add to Cart
+    function handleAddToCart(button) {
+      const productId = button.dataset.productId;
+      fetch("{% url 'add_to_cart' %}", {
+        method: "POST",
+        headers: {
+          "X-CSRFToken": csrfToken,
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: `product_id=${productId}`
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.status === 'added') {
+          button.textContent = "REMOVE CART";
+          button.classList.remove("add-to-cart-btn");
+          button.classList.add("remove-from-cart-btn");
+        } else if (data.status === 'not_logged_in') {
+          alert("Please log in first.");
+        }
+      });
+    }
+
+    // Function to handle Remove from Cart
+    function handleRemoveFromCart(button) {
+      const productId = button.dataset.productId;
+      fetch("{% url 'remove_from_cart' %}", {
+        method: "POST",
+        headers: {
+          "X-CSRFToken": csrfToken,
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: `product_id=${productId}`
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.status === 'removed') {
+          button.textContent = "CART";
+          button.classList.remove("remove-from-cart-btn");
+          button.classList.add("add-to-cart-btn");
+        }
+      });
+    }
+
+    // Event delegation to handle both add and remove dynamically
+    document.body.addEventListener('click', function (e) {
+      if (e.target.classList.contains('add-to-cart-btn')) {
+        handleAddToCart(e.target);
+      } else if (e.target.classList.contains('remove-from-cart-btn')) {
+        handleRemoveFromCart(e.target);
+      }
+    });
+  });
+</script>
+
+
+  <!-- JavaScript Pagination for the all Khakara Products -->
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const cards = document.querySelectorAll('.AD_Khakara_page_All_products_section-card')
+      const cardsPerPage = 10
+      let currentPage = 1
+      const totalPages = Math.ceil(cards.length / cardsPerPage)
+    
+      function updateButtons() {
+        document.getElementById('prevBtn').disabled = currentPage === 1
+        document.getElementById('nextBtn').disabled = currentPage === totalPages
+      }
+      function showPage(page) {
+        cards.forEach((card, index) => {
+          card.style.display = index >= (page - 1) * cardsPerPage && index < page * cardsPerPage ? 'block' : 'none'
+        })
+        document.getElementById('pageIndicator').textContent = `Page ${page}`
+        updateButtons()
+      }
+    
+      document.getElementById('prevBtn').addEventListener('click', () => {
+        if (currentPage > 1) {
+          currentPage--
+          showPage(currentPage)
+        }
+      })
+    
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        if (currentPage < totalPages) {
+          currentPage++
+          showPage(currentPage)
+        }
+      })
+    
+      showPage(currentPage)
+    })
+  </script>
+  <style>
+    .pagination-controls button {
+      padding: 8px 16px;
+      margin: 0 5px;
+      border: none;
+      background-color: #80002a;
+      color: white;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    
+    .pagination-controls button:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+    
+    #pageIndicator {
+      font-weight: 500;
+      margin: 0 10px;
+    }
+  </style>
+
+  
+  <!-- AD Khakhra Product Page Policy Map Section HTML ....... -->
+
+  <div class="AD_Policy_section_container">
+    <div class="AD_Policy_section_item">
+      <div class="AD_Policy_section_icon">
+        <img src="https://img.icons8.com/ios-filled/50/000000/delivery.png" alt="Delivery Icon" />
+      </div>
+      <div class="AD_Policy_section_text">
+        <h4>Free Delivery</h4>
+        <p>To Your Door</p>
+      </div>
+    </div>
+
+    <div class="AD_Policy_section_item">
+      <div class="AD_Policy_section_icon">
+        <img src="https://img.icons8.com/ios-filled/50/000000/clock.png" alt="24/7 Support Icon" />
+      </div>
+      <div class="AD_Policy_section_text">
+        <h4>Available for You</h4>
+        <p>
+          <a href="#">Online Support</a> 24/7
+        </p>
+      </div>
+    </div>
+
+    <div class="AD_Policy_section_item">
+      <div class="AD_Policy_section_icon">
+        <img src="https://img.icons8.com/ios-filled/50/000000/pickup.png" alt="Pickup Icon" />
+      </div>
+      <div class="AD_Policy_section_text">
+        <h4>Local Pickup</h4>
+        <p>
+          Check Out <a href="#">Locations</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- AD Pottery page Show 5 Products Section ...... -->
+
+ <div class="AD_Pottery_page_Shows_section_wrapper">
+  <br>
+  <div class="AD_Pottery_page_Shows_section_container">
+
+    <!-- Left Featured Image -->
+    <div class="AD_Pottery_page_Shows_section_left">
+      {% if display_images|length > 0 and display_images.0.slug %}
+        <a href="{% url 'ProductDetail' display_images.0.slug %}" style="text-decoration: none; color: inherit;">
+          <img src="{{ display_images.0.product_image_1.url }}" alt="{{ display_images.0.product_name }}" />
+        </a>
+      {% endif %}
+    </div>
+
+    <!-- Right Side Thumbnails -->
+    <div class="AD_Pottery_page_Shows_section_right">
+      {% for product in display_images|slice:'1:5' %}
+        {% if product.slug %}
+          <a href="{% url 'ProductDetail' product.slug %}" style="text-decoration: none; color: inherit;">
+            <img src="{{ product.product_image_1.url }}" alt="{{ product.product_name }}" />
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+  </div>
+</div>
+
+
+<!-- AD Gallary Images Slider HTML ...............   -->
+
+<div class="AD_KhakhraPage_Image_slider_wrapper">
+<br>
+     <h2 style="border-left: 6px solid #80002a; padding-left: 10px;"> Aanand Dham Gallery  </h2>
+  <br>
+  <div class="AD_KhakhraPage_Image_slider_container" id="imageSlider">
+    {% for img in all_imagse %}
+    <div class="AD_KhakhraPage_Image_slider_item" onclick="openModal({{ forloop.counter0 }})">
+      <img src="{{ img.image.url }}" alt="{{ img.img_name }}">
+    </div>
+    {% endfor %}
+  </div>
+ <br><br>
+  <div class="AD_KhakhraPage_Image_slider_controls">
+    <button onclick="scrollSlider(-1)">
+      <img src="{% static 'images/user_index_imgs/gallary_left.png' %}">
+    </button>
+    <button onclick="scrollSlider(1)">
+      <img src="{% static 'images/user_index_imgs/gallary_right.png' %}">
+    </button>
+  </div>
+</div>
+
+<div id="AD_KhakhraPage_Image_slider_modal" class="AD_KhakhraPage_Image_slider_modal">
+  <span class="close" onclick="closeModal()">&times;</span>
+  <div class="modal-content">
+    <img id="modalImage" src="" alt="Popup Image">
+    <div class="modal-caption">
+      <h4 id="modalTitle">Title</h4>
+      <p id="modalDescription">Description</p>
+    </div>
+   
+    <div class="modal-nav">
+      <button onclick="prevModalImage()">❮ Prev</button>
+      <button onclick="nextModalImage()">Next ❯</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const imageItems = document.querySelectorAll('.AD_KhakhraPage_Image_slider_item img');
+  const names = [{% for img in aanand_dham_images %}"{{ img.img_name|escapejs }}", {% endfor %}];
+  const descriptions = [{% for img in aanand_dham_images %}"{{ img.img_description|escapejs }}", {% endfor %}];
+  let currentModalIndex = 0;
+
+  function scrollSlider(direction) {
+    const slider = document.getElementById("imageSlider");
+    const scrollAmount = slider.offsetWidth / 2;
+    slider.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+  }
+
+  function openModal(index) {
+    currentModalIndex = index;
+    const modal = document.getElementById('AD_KhakhraPage_Image_slider_modal');
+    const modalImage = document.getElementById('modalImage');
+    const title = document.getElementById('modalTitle');
+    const desc = document.getElementById('modalDescription');
+
+    modalImage.src = imageItems[index].src;
+    title.textContent = names[index];
+    desc.textContent = descriptions[index];
+    modal.style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('AD_KhakhraPage_Image_slider_modal').style.display = 'none';
+  }
+
+  function nextModalImage() {
+    if (currentModalIndex < imageItems.length - 1) {
+      openModal(++currentModalIndex);
+    }
+  }
+
+  function prevModalImage() {
+    if (currentModalIndex > 0) {
+      openModal(--currentModalIndex);
+    }
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (document.getElementById('AD_KhakhraPage_Image_slider_modal').style.display === 'flex') {
+      if (e.key === 'ArrowLeft') prevModalImage();
+      if (e.key === 'ArrowRight') nextModalImage();
+      if (e.key === 'Escape') closeModal();
+    }
+  });
+</script>
+
+
+<!-- AD Khakara Page Below Others Products (20)   -->
+
+<div class="AD_Pottery_page_other_product_wrapper">
+  <h2 style="border-left: 6px solid #80002a; padding-left: 10px;"> Other Products </h2><br>
+  
+  <div id="AD_Pottery_page_other_product_slider" class="AD_Pottery_page_other_product_grid">
+    {% for product in all_products %}
+      {% if product.slug %}
+        <a href="{% url 'ProductDetail' product.slug %}" style="text-decoration: none; color: inherit;">
+          <div class="AD_Pottery_page_other_product_card">
+            <div class="AD_Pottery_page_other_product_img_wrapper">
+              <img src="{{ product.product_image_1.url }}" alt="{{ product.product_name }}">
+            </div>
+            <div class="AD_Pottery_page_other_product_name">
+              {{ product.product_name|truncatechars:22 }}
+            </div>
+            {% if product.typeofproduct == 'best_seller' %}
+              <div class="AD_Pottery_page_other_product_badge">Best Seller</div>
+            {% endif %}
+          </div>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <!-- Navigation Buttons -->
+  <div class="AD_Pottery_page_other_product_nav">
+    <button id="AD_Pottery_page_other_product_prev">
+      <img style="width: 25px;" src="{% static 'images/user_index_imgs/gallary_left.png' %}">
+    </button>
+    <button id="AD_Pottery_page_other_product_next">
+      <img style="width: 25px;" src="{% static 'images/user_index_imgs/gallary_right.png' %}">
+    </button>
+  </div>
+</div>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const allCards = Array.from(document.querySelectorAll('.AD_Pottery_page_other_product_card'));
+    let currentPage = 0;
+    let cardsPerPage = 10;
+
+    function updateCardsPerPage() {
+      if (window.innerWidth <= 640) {
+        cardsPerPage = 4; // 3 per row × 2 rows
+      } else {
+        cardsPerPage = 10; // 5 per row × 2 rows
+      }
+    }
+
+    function showCards() {
+      updateCardsPerPage();
+      allCards.forEach((card, index) => {
+        card.style.display = (index >= currentPage * cardsPerPage && index < (currentPage + 1) * cardsPerPage) ? 'block' : 'none';
+      });
+    }
+
+    document.getElementById('AD_Pottery_page_other_product_next').addEventListener('click', () => {
+      if ((currentPage + 1) * cardsPerPage < allCards.length) {
+        currentPage++;
+        showCards();
+      }
+    });
+
+    document.getElementById('AD_Pottery_page_other_product_prev').addEventListener('click', () => {
+      if (currentPage > 0) {
+        currentPage--;
+        showCards();
+      }
+    });
+
+    window.addEventListener('resize', showCards);
+    showCards();
+  });
+</script>
+
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+  .login-popup {
+    display: none;
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    color: #000;
+    padding: 25px 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #555;
+    z-index: 9999;
+    font-size: 18px;
+    text-align: center;
+  }
+</style>
+
+<div class="login-popup" id="loginPopup">
+  Please login to add to cart.<br><br>
+  <a href='/user_login' sty>Login</a>
+</div>
+
+<script>
+  $(document).ready(function () {
+    $('.add-to-cart-btn').click(function () {
+      var btn = $(this);
+      var productId = btn.data('product-id');
+
+      $.ajax({
+        url: "{% url 'add_to_cart' %}",
+        type: "POST",
+        data: {
+          'product_id': productId,
+          'csrfmiddlewaretoken': '{{ csrf_token }}'
+        },
+        success: function (response) {
+          if (response.status === 'not_logged_in') {
+            $('#loginPopup').fadeIn().delay(2000).fadeOut();
+          } else if (response.status === 'added') {
+            btn.text('ADDED').prop('disabled', true);
+          }
+        }
+      });
+    });
+  });
+</script>
+
+
+{% endblock %}

@@ -1,0 +1,140 @@
+
+    .AD_Checkout_Address_container {
+      max-width:85%;
+      margin: 50px auto;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .AD_Checkout_Address_item-details_name{
+      font-size:24px;
+      font-weight: 600;
+    }
+    .AD_Checkout_Address_item-details_short_desc{
+      font-size: 20px;
+    }
+    .AD_Checkout_Address_price{
+      font-size:24px
+    }
+    .AD_Checkout_Address_cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 10px;
+    }
+
+    .AD_Checkout_Address_cart-item img {
+      width: 180px;
+      height: 130px;
+      object-fit: cover;
+    }
+
+    .AD_Checkout_Address_item-details {
+      flex: 1;
+      margin-left: 20px;
+    }
+
+    .AD_Checkout_Address_price {
+      color: #b12704;
+      font-weight: bold;
+      font-size: 20px;
+      margin-top: 10px;
+    }
+
+    .AD_Checkout_Address_quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .AD_Checkout_Address_quantity-controls button {
+      padding: 5px 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .AD_Checkout_Address_summary { 
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      background-color: maroon;
+      color: #fff;
+      padding: 15px;
+      font-size: 24px;
+      border-radius: 0px;
+      margin-bottom: 20px;
+    }
+
+    .AD_Checkout_Address_section {
+      margin-bottom: 20px;
+    }
+
+    .AD_Checkout_Address_section h3 {
+      margin-bottom: 26px;
+      font-size: 28px;
+    }
+
+    .AD_Checkout_Address_row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 45px;
+    }
+
+    .AD_Checkout_Address_row label {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 17px;
+      min-width: 200px;
+    }
+
+    .AD_Checkout_Address_row input {
+         padding: 7px;
+        font-size: 17px;
+        border: 1px solid #ccc;
+        border-radius: 0px;
+    }
+
+    .AD_Checkout_Address_warning {
+      display: flex;
+      color: red;
+      font-size: 20px;
+      margin-top: 10px;
+    }
+
+    .AD_Checkout_Address_proceed-btn {
+      background-color: maroon;
+      color: #fff;
+      padding: 11px 27px;
+      border: none;
+      border-radius: 1px;
+      font-weight: 600;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .AD_Checkout_Address_cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .AD_Checkout_Address_item-details {
+        margin-left: 0;
+        margin-top: 10px;
+      }
+      .AD_Checkout_Address_quantity-controls {
+        margin-top: 10px;
+      }
+      .AD_Checkout_Address_row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1px;
+    }
+    }
+ 

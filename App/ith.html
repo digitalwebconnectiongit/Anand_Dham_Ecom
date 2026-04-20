@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Distance Calculator by PIN</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+    input, button {
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h2>Distance from My Location by PIN Code</h2>
+  <p>My Location: <strong>23.051238, 72.518368</strong></p>
+
+  <form id="distanceForm">
+    <label for="pin">Enter PIN Code:</label><br />
+    <input type="text" id="pin" name="pin" required pattern="\d{6}" /><br />
+    <button type="submit">Calculate Distance</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    const myLat = 23.051238038154622;
+    const myLon = 72.51836777179994;
+
+    // Haversine formula
+    function haversineDistance(lat1, lon1, lat2, lon2) {
+      const toRad = angle => (angle * Math.PI) / 180;
+      const R = 6371; // Earth's radius in km
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLon / 2) ** 2;
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    document.getElementById("distanceForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const pin = document.getElementById("pin").value;
+
+      try {
+        const response = await fetch(`https://nominatim.openstreetmap.org/search?postalcode=${pin}&country=India&format=json`);
+        const data = await response.json();
+
+        if (data.length === 0) {
+          document.getElementById("result").textContent = "PIN code not found.";
+          return;
+        }
+
+        const { lat, lon } = data[0];
+        const distance = haversineDistance(myLat, myLon, parseFloat(lat), parseFloat(lon));
+        document.getElementById("result").textContent = `Distance: ${distance.toFixed(2)} km`;
+      } catch (error) {
+        document.getElementById("result").textContent = "Error fetching location.";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  {% load static %}
+  <title>Aanand Dham E-Com</title>
+
+  <!-- Your existing CSS files -->
+  <link rel="stylesheet" type="text/css" href="{% static 'css/user_base.css' %}">
+  {% load static %}
+
+  <link rel="stylesheet" type="text/css" href="{% static 'css/aananddham_add_products.css' %}">
+
+
+  <!-- Add any other CSS files you already use -->
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui;
+    }
+
+    /* Fixed Navbar */
+    .AD_base_nav_container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      background-color: #852c40;
+      color: white;
+      z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .AD_base_nav_logo img {
+      width: 130px;
+      height: auto;
+    }
+
+    .AD_base_nav_desktop {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+    }
+    .AD_base_nav_desktop a{
+      color: white;
+      text-decoration: none;
+      font-size: 20px;
+      padding: 8px 12px;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+
+
+    .AD_base_nav_icon {
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+    }
+
+    .AD_base_nav_right_mobile {
+      display: none;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .AD_base_nav_mobile_drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 250px;
+      height: 100%;
+      background-color: #852c40;
+      color: white;
+      transition: right 0.3s ease-in-out;
+      padding: 20px;
+      z-index: 1001;
+      box-shadow: -2px 0 5px rgba(0, 0, 0, 0.3);
+    }
+
+    .AD_base_nav_mobile_drawer.open {
+      right: 0;
+    }
+
+    .AD_base_nav_mobile_drawer span {
+      display: block;
+      margin: 15px 0;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .AD_base_nav_mobile_drawer span a {
+      color: white;
+      text-decoration: none;
+    }
+
+    /* Dropdown menu on desktop */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      /* margin-top: 2px; */
+      left: -90px;
+      background-color: #852c40;
+      z-index: 1002;
+      min-width: 160px;
+      padding: 10px 0;
+      box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 10px 20px;
+      color: white;
+      text-decoration: none;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #a33a52;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Responsive */
+    @media screen and (max-width: 768px) {
+      .AD_base_nav_desktop {
+        display: none;
+      }
+
+      .AD_base_nav_right_mobile {
+        display: flex;
+      }
+
+      .mobile-products-submenu {
+        padding-left: 15px;
+      }
+
+      .mobile-products-submenu a {
+        display: block;
+        color: white;
+        padding: 8px 0;
+        text-decoration: none;
+      }
+    }
+
+    /* Search Bar */
+    .AD_home_fixed_search_bar {
+      background-color: white;
+      padding: 10px 20px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      position: fixed;
+      top: 70px;
+      /* adjust if navbar height changes */
+      width: 100%;
+      box-sizing: border-box;
+      z-index: 999;
+    }
+
+
+
+    .AD_home_fixed_search_bar button {
+      background-color: #852c40;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .AD_home_fixed_search_bar button img {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Wrapper to avoid content hiding */
+    .page-wrapper {
+      padding-top: 130px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="AD_base_nav_container">
+    <!-- Left: Logo -->
+    <div class="AD_base_nav_logo">
+      <img src="/static/images/user_base_imgs/anand_dham_logo.png" alt="Logo" />
+    </div>
+
+    <!-- Desktop navigation links -->
+    <div class="AD_base_nav_desktop">
+        <a href="/AanandDham_dashboard">HOME</a> 
+        <a href="/AanandDham_products_list">PRODUCTS</a>
+        <a href="/AanandDham_carts_list">CARTS</a>
+        <a href='/AanandDham_add_products'><img class="AD_base_nav_icon" src="/static/images/user_base_imgs/more.png" /></a>
+        <a href='/AanandDham_add_products'><img class="AD_base_nav_icon" src="/static/images/user_base_imgs/nav_notification_icon.png" /></a>
+
+      <span class="dropdown">
+        <img class="AD_base_nav_icon" src="{% static 'images/user_base_imgs/nav_user_icon.png' %}" />
+        <div class="dropdown-content">
+          {% if request.session.user_id %}
+          <a href="{% url 'user_profile' %}">Profile</a>
+          <a href="{% url 'user_logout' %}">Logout</a>
+          {% else %}
+          <a href="{% url 'user_login' %}">Login</a>
+          {% endif %}
+        </div>
+      </span>
+    </div>
+
+    <!-- Mobile navigation -->
+    <div class="AD_base_nav_right_mobile">
+      {% comment %} <img class="AD_base_nav_icon" src="/static/images/user_base_imgs/nav_cart_icon.png" /> {% endcomment %}
+      <img class="AD_base_nav_icon" src="/static/images/user_base_imgs/nav_notification_icon.png" />
+      <img class="AD_base_nav_icon" src="/static/images/user_base_imgs/nav_menu.png" onclick="toggleDrawer()" />
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div id="mobileDrawer" class="AD_base_nav_mobile_drawer">
+    <span onclick="toggleDrawer()" style="text-align: right;font-weight: bold;">✕</span>
+       <span><a href="/">Home </a></span>
+       <span><a href="/MainProduct">Products </a></span>
+       <span><a href="#">Carts </a></span>
+       <span>Add Products </span>
+       <span>Notifcations</span>
+       <span>Setting</span>
+    {% if request.session.user_id %}
+    <span><a href="{% url 'user_profile' %}">Profile</a></span>
+    <span><a href="{% url 'user_logout' %}">Logout</a></span>
+    {% else %}
+    <span><a href="{% url 'user_login' %}">Login</a></span>
+    {% endif %}
+  </div>
+
+  <!-- Search Bar -->
+  {% comment %} <div class="AD_home_fixed_search_bar">
+    <input type="text" placeholder="Search products..." />
+    <button><img src="{% static 'images/user_base_imgs/search.png' %}" alt="Search" /></button>
+  </div> {% endcomment %}
+
+  <!-- Main Content -->
+  <div class="page-wrapper">
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <!-- JS -->
+  <script>
+    function toggleDrawer() {
+      document.getElementById('mobileDrawer').classList.toggle('open');
+    }
+  </script>
+
+</body>
+
+</html>

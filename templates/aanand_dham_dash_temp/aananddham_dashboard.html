@@ -1,0 +1,160 @@
+{% extends "aanand_dham_dash_temp/aanand_dham_base.html" %}
+{% block content %}
+{% load static %}
+
+<style>
+  .AD_dashboard_page_container {
+    margin: -50px auto;
+    max-width: 85%;
+    margin: auto;
+    padding: 20px;
+  }
+
+  .AD_dashboard_page_title {
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: -50px;
+    margin-bottom: 20px;
+  }
+
+  .AD_dashboard_page_section_title {
+    font-size: 24px;
+    color: #792c42;
+    font-weight: bold;
+    margin: 20px 0 10px;
+  }
+
+  .AD_dashboard_page_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 25px;
+    margin-bottom: 20px;
+  }
+
+  .AD_dashboard_page_grid a {
+    color: black;
+    text-decoration: none;
+  }
+
+  .AD_dashboard_page_card {
+    border: 1px solid #272727;
+    text-align: center;
+    background-color: #ffffff;
+    height: 130px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .AD_dashboard_page_card_title {
+    font-size: 24px;
+    margin-bottom: 15px;
+  }
+
+  .AD_dashboard_page_card_value {
+    font-weight: bold;
+    font-size: 28px;
+  }
+
+  .AD_dashboard_page_button {
+    background-color: #792c42;
+    color: white;
+    border: none;
+    padding: 10px 35px;
+    margin-bottom: 6px;
+    /* border-radius: 4px; */
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: auto;
+    margin-top: 42px;
+  }
+
+  .AD_dashboard_page_button a {
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+  }
+
+  .AD_dashboard_page_product_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    .AD_dashboard_page_grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .AD_dashboard_page_product_header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .AD_dashboard_page_button {
+      margin-left: 0;
+      margin-bottom: 15px
+    }
+  }
+</style>
+
+<div class="AD_dashboard_page_container">
+  <div class="AD_dashboard_page_title">Aanand Dham</div>
+
+ <div class="AD_dashboard_page_section_title">Total User :</div>
+<div class="AD_dashboard_page_grid">
+  <a href="{% url 'registration_total_user' %}">
+  <div class="AD_dashboard_page_card">
+    <div class="AD_dashboard_page_card_title">Total User</div>
+    <div class="AD_dashboard_page_card_value">{{ total_user_count }}</div>
+  </div>
+</a>
+  <div class="AD_dashboard_page_card">
+    <div class="AD_dashboard_page_card_title">User Orders</div>
+    <div class="AD_dashboard_page_card_value">{{ total_order_count }}</div>
+  </div>
+  <div class="AD_dashboard_page_card">
+    <div class="AD_dashboard_page_card_title">User Carts</div>
+    <div class="AD_dashboard_page_card_value">{{ total_cart_count }}</div>
+  </div>
+  <div class="AD_dashboard_page_card">
+    <div class="AD_dashboard_page_card_title">User Form</div>
+    <div class="AD_dashboard_page_card_value">{{ total_user_form_count }}</div>
+  </div>
+</div>
+
+
+  <div class="AD_dashboard_page_product_header">
+    <div class="AD_dashboard_page_section_title">Total Product :</div>
+    <button class="AD_dashboard_page_button"><a href="AanandDham_add_products">Add Products </a></button>
+  </div>
+
+  <div class="AD_dashboard_page_grid">
+    <a href="AanandDham_products_list">
+      <div class="AD_dashboard_page_card">
+        <div class="AD_dashboard_page_card_title">Total Products</div>
+        <div class="AD_dashboard_page_card_value">{{ total_product_count }}</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="AD_dashboard_page_grid">
+    {% for category in category_counts %}
+    <div class="AD_dashboard_page_card">
+      <div class="AD_dashboard_page_card_title"> <a href="/AanandDham_products_list">{{ category.name }} </a></div>
+      <div class="AD_dashboard_page_card_value"> <a href="/AanandDham_products_list">{{ category.product_count }}</a></div>
+    </div>
+
+    {% empty %}
+    <div class="AD_dashboard_page_card">
+      <div class="AD_dashboard_page_card_title">No Categories</div>
+      <div class="AD_dashboard_page_card_value">0</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+
+{% endblock %}

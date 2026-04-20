@@ -1,0 +1,926 @@
+
+
+
+{% load static %}
+
+<section>
+    <h1 class="AD_team_page_title">our team</h1>
+    <div class="AD_team_page_team-row">
+        {% for team in team_members %}
+        <div class="AD_team_page_member">
+            <img src="{{ team.image.url }}" alt="">
+            <h2>{{team.name}}</h2>
+            <p style="margin-bottom: 19px;">{{team.position}}</p>
+           <div style="display: flex;">
+            <img style="width: 40px;height: 40px;" src="\static\images\AD_team_imgs\phone-call.png">
+            <img style="width: 40px;height: 40px;" src="\static\images\AD_team_imgs\mail.png">
+            <img style="width: 40px;height: 40px;" src="\static\images\AD_team_imgs\linkedin.png">
+           </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<style>
+.AD_team_page_title{
+    text-align: center;
+    text-transform: capitalize;
+    color: #82003b;
+    margin: 10px 0;
+    font-size: 34px;
+    position: relative;
+}
+
+.AD_team_page_title::after{
+       content: "";
+    position: absolute;
+    width: 14%;
+    height: 4px;
+    background-image: linear-gradient(to left, transparent -29%, #600016);
+    bottom: -10px;
+    left: 50%;
+    transform: translate(-50%);
+}
+
+.AD_team_page_team-row{
+    width: 95%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 40px 0;
+    margin: 0 auto;
+}
+
+.AD_team_page_member{
+    flex: 1 1 250px;
+    margin: 20px;
+    border: 1px solid;
+    text-align: center;
+    padding: 20px 5px;
+    cursor: pointer;
+    max-width: 340px;
+    transition: all 0.3s;
+}
+
+.AD_team_page_member:hover{
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transform: translateY(-10px);
+}
+
+.AD_team_page_member img{
+  display: block;
+    width: 90%;
+    height: 200px;
+    object-fit: cover;
+    /* border-radius: 50%; */
+    margin: 0 auto;
+}
+
+.AD_team_page_member h2{
+    text-transform: uppercase;
+    font-size: 24px;
+    color: #852c40;
+    margin: 15px 0;
+}
+
+.AD_team_page_member p{
+   font-size: 21px;
+    color: #1b1b1b;
+    line-height: 1.1;
+}
+</style>
+
+
+
+
+
+
+<!-- AD Gallary Images Slider HTML ...............   -->
+<style>
+  
+  .AD_home_certifications_slider_wrapper {
+    width: 90%;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+    padding: 20px;
+  }
+
+  .AD_home_certifications_slider_container {
+    display: flex;
+    transition: transform 0.3s ease;
+    gap: 30px;
+    margin-bottom: 50px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .AD_home_certifications_slider_item {
+       min-width: 210px;
+      height: 250px;
+      cursor: pointer;
+      border: 4px solid #5a001a;
+      position: relative;
+  }
+
+  .AD_home_certifications_slider_item img {
+    width: 100%;
+    height: 85%;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  .AD_home_certifications_slider_controls {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    display: flex;
+    gap: 5px;
+  }
+
+  .AD_home_certifications_slider_controls button {
+    background: #f8f2f6;
+    border: none;
+    padding: 5px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .AD_home_certifications_slider_controls img {
+    width: 25px;
+  }
+
+  .AD_home_certifications_slider_modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .AD_home_certifications_slider_modal .modal-content {
+    width: 50%;
+    height: 90%;
+    text-align: center;
+    background: #bdbbbb;
+    padding: 20px;
+    border-radius: 10px;
+    position: relative;
+  }
+
+  .AD_home_certifications_slider_modal img {
+    width: 80%;
+    height: 100%;
+    border-radius: 6px;
+  }
+
+  .modal-caption_certification {
+    margin-top: 15px;
+  }
+
+  .modal-caption_certification h4 {
+    margin: 0;
+    font-size: 20px;
+  }
+
+  .modal-caption_certification p {
+    margin: 5px 0 0;
+    font-size: 14px;
+    color: #333;
+  }
+
+  .modal-nav_certification {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .modal-nav_certification button {
+    background: #852c40;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .close_certification {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+  }
+
+  @media (max-width: 1024px) {
+    .AD_home_certifications_slider_item {
+      min-width: 25%;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .AD_home_certifications_slider_item {
+      min-width: 33.33%;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .AD_home_certifications_slider_item {
+      min-width: 100%;
+    }
+  }
+
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+  .AD_home_certifications_slider_wrapper {
+    width: 90%;
+    margin: auto;
+    overflow: hidden;
+    position: relative;
+    padding: 20px 10px;
+  }
+
+  .AD_home_certifications_slider_container {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .AD_home_certifications_slider_container::-webkit-scrollbar {
+    display: none;
+  }
+
+  .AD_home_certifications_slider_item {
+    flex: 0 0 auto;
+    width: 15%;
+    min-width: 170px;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .AD_home_certifications_slider_item img {
+    width: 100%;
+    height: 85%;
+    aspect-ratio: 3/2;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+  }
+
+  .AD_home_certifications_slider_item img:hover {
+    transform: scale(1.03);
+  }
+
+  .AD_home_certifications_slider_item p {
+    margin-top: 8px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .AD_home_certifications_slider_controls {
+    margin-top: 15px;
+    text-align: center;
+  }
+
+  .AD_home_certifications_slider_controls button {
+    background: #f8f2f6;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 0 5px;
+    transition: background 0.2s ease;
+  }
+
+  .AD_home_certifications_slider_controls button:hover {
+    background: #e0d6dd;
+  }
+
+  .AD_home_certifications_slider_controls img {
+    width: 25px;
+    height: 25px;
+  }
+
+  .AD_home_certifications_slider_modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+  }
+
+  .AD_home_certifications_slider_modal .modal-content {
+    width: 70%;
+    height: 650px;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    position: relative;
+    text-align: center;
+    box-sizing: border-box;
+    overflow: auto;
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .AD_home_certifications_slider_modal img {
+    width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+  .modal-caption_certification h4 {
+    margin: 15px 0 5px;
+    font-size: 20px;
+  }
+
+  .modal-caption_certification p {
+    margin: 0;
+    font-size: 14px;
+    color: #555;
+  }
+
+  .modal-nav_certification {
+    margin-top: 15px;
+    display: flex;
+    margin: 0 auto;
+    width: 20%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .modal-nav_certification button {
+    flex: 1;
+    background: #852c40;
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .close_certification {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    color: #000;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  @media (max-width: 1024px) {
+    .AD_home_certifications_slider_item {
+      width: 25%;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .AD_home_certifications_slider_item {
+      width: 33.33%;
+    }
+
+    .modal-caption_certification h4 {
+      font-size: 18px;
+    }
+
+    .modal-caption_certification p {
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .AD_home_certifications_slider_item {
+      width: 100%;
+    }
+
+    .modal-nav_certification {
+      flex-direction: column;
+    }
+
+    .modal-nav_certification button {
+      width: 100%;
+    }
+
+    .close_certification {
+      top: 10px;
+      right: 15px;
+      font-size: 24px;
+    }
+  }
+</style>
+
+<div class="AD_home_certifications_slider_wrapper">
+  <div class="AD_home_certifications_slider_container" id="imageSlider">
+    {% for img in all_certificates %}
+    <div class="AD_home_certifications_slider_item" onclick="openModal({{ forloop.counter0 }})">
+      <img src="{{ img.certificate_image.url }}" alt="{{ img.certificate_name }}">
+      <p>{{ img.certificate_name }}</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="AD_home_certifications_slider_controls">
+    <button onclick="scrollSlider(-1)">
+      <img src="{% static 'images/user_index_imgs/gallary_left.png' %}" alt="Prev">
+    </button>
+    <button onclick="scrollSlider(1)">
+      <img src="{% static 'images/user_index_imgs/gallary_right.png' %}" alt="Next">
+    </button>
+  </div>
+</div>
+
+<div id="AD_home_certifications_slider_modal" class="AD_home_certifications_slider_modal">
+  <div class="modal-content">
+    <span class="close_certification" onclick="close_certificationModal()">&times;</span>
+    <img id="modalImage" src="" alt="Popup Image">
+    <div class="modal-caption">
+      <h4 id="modalTitle">Title</h4>
+      <p id="modalDescription">Description</p>
+    </div>
+    <br><br>
+    <div class="modal-nav_certification">
+      <button onclick="prevModalImage()">❮ Prev</button>
+      <button onclick="nextModalImage()">Next ❯</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const imageItems = document.querySelectorAll('.AD_home_certifications_slider_item img');
+  const names = [{% for img in aanand_dham_images %}"{{ img.img_name|escapejs }}", {% endfor %}];
+  const descriptions = [{% for img in aanand_dham_images %}"{{ img.img_description|escapejs }}", {% endfor %}];
+  let currentModalIndex = 0;
+
+  function scrollSlider(direction) {
+    const slider = document.getElementById("imageSlider");
+    const scrollAmount = slider.offsetWidth / 2;
+    slider.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+  }
+
+  function openModal(index) {
+    currentModalIndex = index;
+    document.getElementById('modalImage').src = imageItems[index].src;
+    document.getElementById('modalTitle').textContent = names[index];
+    document.getElementById('modalDescription').textContent = descriptions[index];
+    document.getElementById('AD_home_certifications_slider_modal').style.display = 'flex';
+  }
+  function close_certificationModal() {
+    document.getElementById('AD_home_certifications_slider_modal').style.display = 'none';
+  }
+  function nextModalImage() {
+    if (currentModalIndex < imageItems.length - 1) {
+      openModal(++currentModalIndex);
+    }
+  }
+
+  function prevModalImage() {
+    if (currentModalIndex > 0) {
+      openModal(--currentModalIndex);
+    }
+  }
+  window.addEventListener('keydown', (e) => {
+    const modal = document.getElementById('AD_home_certifications_slider_modal');
+    if (modal.style.display === 'flex') {
+      if (e.key === 'ArrowLeft') prevModalImage();
+      if (e.key === 'ArrowRight') nextModalImage();
+      if (e.key === 'Escape') close_certificationModal();
+    }
+  });
+
+</script>
+
+
+
+
+
+
+
+
+<div class="AD_footer_top_container">
+  <div class="AD_footer_top_logo-section">
+    <img src="/static/images/user_base_imgs/anand_dham_logo.png" alt="Aastha Logo" class="AD_footer_top_logo" />
+    <div class="AD_footer_top_text">
+    </div>
+  </div>
+  <div class="AD_footer_top_social-icons">
+    <a href="#" class="AD_footer_top_icon"><img src="/static/images/user_base_imgs/footerinstagram.png" alt="Facebook" /></a>
+    <a href="#" class="AD_footer_top_icon"><img src="/static/images/user_base_imgs/footerFB.png" alt="Instagram" /></a>
+    <a href="#" class="AD_footer_top_icon"><img src="/static/images/user_base_imgs/footertwitter.png" alt="X" /></a>
+    <a href="#" class="AD_footer_top_icon"><img src="/static/images/user_base_imgs/footertwitter.png" alt="YouTube" /></a>
+  </div>
+</div>
+<style>
+  .AD_footer_top_container {
+     background-color: #822b3a;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 285px;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+
+.AD_footer_top_logo-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.AD_footer_top_logo {
+  height: 60px;
+  object-fit: contain;
+}
+
+.AD_footer_top_text h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.AD_footer_top_text p {
+  margin: 5px 0 0 0;
+  font-size: 12px;
+  color: #ffffff;
+}
+
+.AD_footer_top_social-icons {
+  display: flex;
+  gap: 12px;
+  flex: 1 1 200px;
+
+}
+
+.AD_footer_top_icon img {
+  padding: 10px;
+  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .AD_footer_top_container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .AD_footer_top_social-icons {
+    justify-content: flex-start;
+  }
+}
+
+</style>
+
+
+
+
+
+  <!-- Font Awesome CDN -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <style>
+    .AD_footer_bt_wrapper {
+      margin: 0 auto;
+      width: 85%;
+      background-color: #81293b;
+      color: white;
+      padding: 40px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 70px;
+    }
+
+    .AD_footer_bt_image {
+      flex: 1 1 150px;
+      text-align: center;
+    }
+
+    .AD_footer_bt_image img {
+      width: 100%;
+      height: auto;
+      border: 2px solid #000;
+    }
+
+    .AD_footer_bt_pages,
+    .AD_footer_bt_contact {
+      flex: 1 1 250px;
+    }
+
+    .AD_footer_bt_pages h3,
+    .AD_footer_bt_contact h3 {
+      font-size: 26px;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .AD_footer_bt_pages p,
+    .AD_footer_bt_contact p {
+      font-size: 22px;
+      margin: 18px 0;
+    }
+
+    .AD_footer_bt_contact p {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      line-height: 1.5;
+    }
+
+    .AD_footer_bt_icon {
+      font-size: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .AD_footer_bt_wrapper {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .AD_footer_bt_contact p {
+        justify-content: center;
+      }
+      .AD_footer_bt_wrapper {
+      gap: 80px;
+    }
+    }
+  </style>
+
+
+  <div style="margin: 0 auto;width: 100%; background-color: #81293b;">
+  <div class="AD_footer_bt_wrapper">
+    <div class="AD_footer_bt_image">
+      <img id="AD_footer_bt_slideshow" style="height: 250px;" src="https://inventiontax.com/wp-content/uploads/2023/10/BABA-Biryani-Fssai-Certificate-1-600x848.jpg" alt="Slideshow Image" />
+    </div>
+
+    <div class="AD_footer_bt_pages">
+      <h3>PAGES</h3>
+      <p>Home Page</p>
+      <p>Orders Page</p>
+      <p>Products Page</p>
+      <p>User Profile</p>
+    </div>
+
+    <div class="AD_footer_bt_contact">
+      <h3>Contact / Address</h3>
+      <p><i class="fas fa-map-marker-alt AD_footer_bt_icon"></i> Village Adroda,Opp. Kings Villa, Bavla,Ahmedabad – 382220</p>
+      <p><i class="fas fa-phone AD_footer_bt_icon"></i> +91 9316889518</p>
+      <p><i class="fas fa-envelope AD_footer_bt_icon"></i> ananddham2016@gmail.com</p>
+    </div>
+  </div>
+</div>
+  <script>
+    const AD_footer_bt_images = [
+      "https://cphfs.in/images/fostac-certificate.jpg",
+      "https://www.gujaratfoodchem.com/assets/images/certificate/2.jpg",
+      "https://5.imimg.com/data5/SELLER/Default/2021/2/OK/YB/EB/113941028/whatsapp-image-2020-12-25-at-12-53-45-am-1-1--500x500.jpeg"
+    ];
+    let AD_footer_bt_index = 0;
+
+    setInterval(() => {
+      AD_footer_bt_index = (AD_footer_bt_index + 1) % AD_footer_bt_images.length;
+      document.getElementById("AD_footer_bt_slideshow").src = AD_footer_bt_images[AD_footer_bt_index];
+    }, 2000);
+  </script>
+
+
+
+
+
+
+  <h1 class="AD_footer_certification_title">Travel the world🌎</h1>
+<div class="AD_footer_certification_slider_container">
+  <div class="AD_footer_certification_slider_item">
+    <figure class="AD_footer_certification_bg_image AD_footer_certification_landscape AD_footer_certification_bg_2"></figure>
+    <figcaption>Sotoportego del magazen, Venezia VE, Italy</figcaption>
+  </div>
+  <div class="AD_footer_certification_slider_item">
+    <figure class="AD_footer_certification_bg_image AD_footer_certification_landscape AD_footer_certification_bg_3"></figure>
+    <figcaption>Cathédrale Notre-Dame de Paris, Paris, France</figcaption>
+  </div>
+  <div class="AD_footer_certification_slider_item">
+    <figure class="AD_footer_certification_bg_image AD_footer_certification_landscape AD_footer_certification_bg_4"></figure>
+    <figcaption>Calpe, Spain</figcaption>
+  </div>
+  <div class="AD_footer_certification_slider_item">
+    <figure class="AD_footer_certification_bg_image AD_footer_certification_landscape AD_footer_certification_bg_5"></figure>
+    <figcaption>Stockholm, Sweden</figcaption>
+  </div>
+  <div class="AD_footer_certification_slider_item">
+    <figure class="AD_footer_certification_bg_image AD_footer_certification_landscape AD_footer_certification_bg_6"></figure>
+    <figcaption>Ciudad Colonial, Santo Domingo, Dominican Republic</figcaption>
+  </div>
+  <div class="AD_footer_certification_slider_item">
+    <figure class="AD_footer_certification_bg_image AD_footer_certification_landscape AD_footer_certification_bg_7"></figure>
+    <figcaption>Chichén Itzá, Mérida, Mexico</figcaption>
+  </div>
+  <div class="AD_footer_certification_slider_item">
+    <figure class="AD_footer_certification_bg_image AD_footer_certification_landscape AD_footer_certification_bg_8"></figure>
+    <figcaption>Porto, Portugal</figcaption>
+  </div>
+  <div class="AD_footer_certification_slider_item">
+    <figure class="AD_footer_certification_bg_image AD_footer_certification_landscape AD_footer_certification_bg_9"></figure>
+    <figcaption>Cairo, Egypt</figcaption>
+  </div>
+  <div class="AD_footer_certification_slider_item">
+    <figure class="AD_footer_certification_bg_image AD_footer_certification_landscape AD_footer_certification_bg_10"></figure>
+    <figcaption>Tegallalang, Gianyar, Bali, Indonesien</figcaption>
+  </div>
+</div>
+<style>
+  .AD_footer_certification_title {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #badc58;
+  font-size: 3.5rem;
+}
+
+.AD_footer_certification_slider_container {
+  padding: 1rem;
+}
+
+.AD_footer_certification_slider_item {
+  padding: 1rem;
+}
+
+.slick-next {
+  right: -15px;
+}
+
+.slick-prev {
+  left: -15px;
+}
+
+.slick-next:before, .slick-prev:before {
+  font-family: slick;
+  font-size: 20px;
+  line-height: 1;
+  opacity: 0.75;
+  color: #22a6b3;
+}
+
+.slick-dots li button:before {
+  font-family: slick;
+  font-size: 6px;
+  line-height: 20px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  content: '•';
+  text-align: center;
+  opacity: 0.25;
+  color: #22a6b3;
+}
+
+.slick-dots li.slick-active button:before {
+  opacity: 0.75;
+  color: #000;
+}
+
+.AD_footer_certification_slider_container figcaption {
+  color: #95afc0;
+  text-align: center;
+}
+
+.AD_footer_certification_bg_image {
+  background-size: cover;
+  background-position: center;
+  background-color: lightblue;
+  max-width: 100%;
+  background-image: url('https://images.unsplash.com/photo-1660940593342-513bd2281bdd?auto=format&fit=crop&w=687&q=80');
+}
+
+.AD_footer_certification_bg_image:hover {
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+  cursor: pointer;
+}
+
+.AD_footer_certification_bg_2 {
+  background-image: url('https://images.unsplash.com/photo-1553342385-111fd6bc6ab3?auto=format&fit=crop&w=500&q=60');
+}
+.AD_footer_certification_bg_3 {
+  background-image: url('https://images.unsplash.com/photo-1503917988258-f87a78e3c995?auto=format&fit=crop&w=500&q=60');
+}
+.AD_footer_certification_bg_4 {
+  background-image: url('https://images.unsplash.com/photo-1586122891856-5f90886b0cee?auto=format&fit=crop&w=687&q=80');
+}
+.AD_footer_certification_bg_5 {
+  background-image: url('https://images.unsplash.com/photo-1572225303717-a96db5e8d8b0?auto=format&fit=crop&w=500&q=60');
+}
+.AD_footer_certification_bg_6 {
+  background-image: url('https://images.unsplash.com/photo-1588638260859-cf09d71423d8?auto=format&fit=crop&w=500&q=60');
+}
+.AD_footer_certification_bg_7 {
+  background-image: url('https://images.unsplash.com/photo-1518638150340-f706e86654de?auto=format&fit=crop&w=1467&q=80');
+}
+.AD_footer_certification_bg_8 {
+  background-image: url('https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=1470&q=80');
+}
+.AD_footer_certification_bg_9 {
+  background-image: url('https://images.unsplash.com/photo-1553913861-c0fddf2619ee?auto=format&fit=crop&w=1470&q=80');
+}
+.AD_footer_certification_bg_10 {
+  background-image: url('https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=1470&q=80');
+}
+
+.AD_footer_certification_landscape {
+  padding-bottom: 120%;
+}
+
+@media (max-width: 600px) {
+  .AD_footer_certification_slider_container figcaption {
+    font-size: 0.8rem;
+  }
+}
+
+
+</style>
+
+
+  <script>
+  $('.AD_footer_certification_slider_container').slick({
+    autoplay: true,
+    centerMode: true,
+    autoplaySpeed: 0,
+    speed: 1000,
+    arrows: true,
+    accessibility: true,
+    fade: false,
+    infinite: true,
+    pauseOnHover: true,
+    pauseOnDotsHover: true,
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 3,
+          slidesToScroll: 3,
+          infinite: true,
+          dots: true
+        }
+      },
+      {
+        breakpoint: 600,
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 2
+        }
+      },
+      {
+        breakpoint: 480,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1
+        }
+      }
+    ]
+  });
+</script>
+

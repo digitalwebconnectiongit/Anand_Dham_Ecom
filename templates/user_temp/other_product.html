@@ -1,0 +1,82 @@
+{% extends "user_temp/user_base.html" %}
+{% block content %}
+{% load static %}
+
+
+
+<!-- Fixed Search Bar (Above Slider) ............. -->
+{% comment %} <div class="AD_home_fixed_search_bar">
+  <input type="text" placeholder="Search products..." />
+  <button><img src="{% static 'images/user_base_imgs/search.png' %}" alt="Search" /></button>
+</div> {% endcomment %}
+
+
+
+<!-- AD Khakara Page Top slider HTML CSS ............  -->
+
+  <div class="AD_other_page_top_slider_wrapper">
+    <div class="AD_other_page_top_slider_container">
+      <div class="AD_other_page_top_slider_track" id="AD_other_page_top_slider_track">
+        <div class="AD_other_page_top_slider_slide">
+          <img src="\static\images\Khakhra_page_imgs\slider1.jpg" alt="Slide 1" />
+        </div>
+        <div class="AD_other_page_top_slider_slide">
+          <img src="\static\images\Khakhra_page_imgs\slider2.jpg" alt="Slide 2" />
+        </div>
+        <div class="AD_other_page_top_slider_slide">
+          <img src="\static\images\Khakhra_page_imgs\slider3.jpg" alt="Slide 3" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const track = document.getElementById('AD_other_page_top_slider_track');
+    const totalSlides = 3;
+
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }, 2000);
+  </script>
+
+
+
+<!-- AD All Best Seller other Products Section  ......  -->
+<section class="AD_other_page_best_products_section">
+  <div class="AD_other_page_best_products_section-header">
+    <h2 style="border-left: 6px solid #80002a; padding-left: 10px;"> Best Products </h2>
+    <a href="#" style="text-decoration: none;">Show More</a>
+  </div>
+
+  <div class="AD_other_page_best_products_section-cards">
+    {% for product in other_products %}
+      <a href="{% url 'ProductDetail' product.slug %}" style="text-decoration: none; color: inherit;">
+        <div class="AD_other_page_best_products_section-card">
+          <img src="{{ product.product_image_1.url }}" alt="{{ product.product_name }}" />
+          <div class="AD_other_page_best_products_section-card-title">
+            {{ product.product_name|truncatechars:22 }}
+          </div>
+          <div class="AD_other_page_best_products_section-price">
+            <span class="old-price">Rs. {{ product.product_max_price }}</span> {{ product.product_min_price }}
+          </div>
+          <div class="AD_other_page_best_products_section_btn">
+            <button class="AD_other_page_best_products_section_cart_btn">CART</button>
+            <button class="AD_other_page_best_products_section_buy_btn">BUY</button>
+          </div>
+        </div>
+      </a>
+    {% empty %}
+      <p>No other products available.</p>
+    {% endfor %}
+  </div>
+</section>
+
+
+
+
+
+
+
+{% endblock %}

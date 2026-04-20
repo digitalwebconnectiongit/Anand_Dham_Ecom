@@ -1,0 +1,194 @@
+
+{% extends "user_temp/user_base.html" %}
+{% block content %}
+{% load static %}
+
+
+<div style="margin:20px auto; width:80%;gap:40px;display: flex;gap: 50px;font-size: 20px;"> 
+  <a href='/aananddham_Contact_us'> Contact Us  </a>
+  <a href='/aananddham_About_us'> About Us   </a>
+  <a href='/user_profile'> My Profile </a>
+</div>
+
+
+<div class="AD_userProfile-container">
+  <h2 class="AD_userProfile-title">Profile Details</h2>
+  <div class="AD_userProfile-card">
+    <div class="AD_userProfile-header">
+      <div class="AD_userProfile-avatar"></div>
+      <div class="AD_userProfile-info">
+        <p>Hello</p>
+        <h3>{{ user.full_name }}</h3>
+      </div>
+      <button class="AD_userProfile-saveBtn">Save</button>
+    </div>
+
+    <div class="AD_userProfile-form">
+      <div class="AD_userProfile-row">
+        <div class="AD_userProfile-field">
+          <label>Email</label>
+          <input type="email" class="AD_userProfile-input" value='{{ user.user_email }}' />
+        </div>
+        <div class="AD_userProfile-field">
+          <label>Mobile Number</label>
+          <input type="tel" class="AD_userProfile-input" value=' {{ user.user_phone }}' />
+        </div>
+      </div>
+      <div class="AD_userProfile-row">
+        <div class="AD_userProfile-field">
+          <label>City</label>
+          <input type="text" class="AD_userProfile-input" value="{{user.user_city}}" />
+        </div>
+        <div class="AD_userProfile-field">
+          <label>State</label>
+          <input type="text" class="AD_userProfile-input" value='{{user.user_state}}' />
+        </div>
+      </div>
+      <div class="AD_userProfile-row">
+        <div class="AD_userProfile-field">
+          <label>Country</label>
+          <input type="text" class="AD_userProfile-input" value="{{user.user_country}}" />
+        </div>
+        <div class="AD_userProfile-field">
+          <label>Pin Code</label>
+          <input type="text" class="AD_userProfile-input" value='{{user.user_pincode}}' />
+        </div>
+      </div>
+      <div class="AD_userProfile-row">
+        <div class="AD_userProfile-field">
+          <label>Gender</label>
+          <input type="text" class="AD_userProfile-input" value='{{user.user_gender}}' />
+        </div>
+        <div class="AD_userProfile-field">
+          <label>DOB</label>
+          <input type="date" class="AD_userProfile-input" value='{{user.user_bod}}' />
+        </div>
+      </div>
+
+        <div class="AD_userProfile-row">
+        <div class="AD_userProfile-field">
+          <label>Address</label>
+          <input type="text" class="AD_userProfile-input" value="{{user.address}}" />
+        </div>
+        <div class="AD_userProfile-field">
+          <label>Land Mark</label>
+          <input type="text" class="AD_userProfile-input" value='{{user.landmark}}' />
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  <div class="AD_userProfile-stats">
+    <div class="AD_userProfile-statBox">
+      <p>Total Orders</p>
+      <h3>00</h3>
+    </div>
+    <div class="AD_userProfile-statBox">
+      <p>Total Cart Items</p>
+      <h3>{{ cart_count }}</h3>
+    </div>
+    <div class="AD_userProfile-statBox">
+      <p>Others</p>
+      <h3>00</h3>
+    </div>
+  </div>
+</div>
+<style>
+
+  .AD_userProfile-container {
+  max-width: 80%;
+  margin:0 auto;
+  padding: 20px;
+  font-family: sans-serif;
+}
+
+.AD_userProfile-title {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.AD_userProfile-card {
+  border: 1px solid #ccc;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.AD_userProfile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.AD_userProfile-avatar {
+  width: 100px;
+  height: 100px;
+  background-color: #ddd;
+  margin-right: 10px;
+}
+
+.AD_userProfile-info {
+  flex: 1;
+  margin-left: 10px;
+}
+
+.AD_userProfile-saveBtn {
+  background-color: #841c3f;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.AD_userProfile-form {
+  margin-top: 20px;
+}
+
+.AD_userProfile-row {
+      display: flex;
+    flex-wrap: wrap;
+    gap: 44px;
+    margin-bottom: 4px;
+}
+
+.AD_userProfile-field {
+  flex: 1;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+}
+
+.AD_userProfile-field label {
+  margin-bottom: 5px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.AD_userProfile-input {
+      padding: 7px;
+    border: 1px solid #ccc;
+    background-color: #fff7fa;
+}
+
+.AD_userProfile-stats {
+  display: flex;
+  gap: 35px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.AD_userProfile-statBox {
+  flex: 0 1 25%;
+  background-color: #d3d3d3;
+  text-align: center;
+  padding: 15px;
+}
+</style>
+
+
+
+
+{% endblock %}
